@@ -1,0 +1,35 @@
+{
+  "name": "network-101-animation",
+  "version": "2.0.0",
+  "description": "An open-source bilingual animated explainer of computer networking through everyday analogies, built with Remotion.",
+  "scripts": {
+    "timing": "node scripts/timing.mjs",
+    "start": "npm run timing && remotion studio src/Root.tsx",
+    "render": "npm run timing && remotion render src/Root.tsx Network101 output/Network101.mp4",
+    "poster": "remotion still src/Root.tsx Poster docs/poster.png",
+    "check": "tsc --noEmit",
+    "web": "node scripts/web.mjs",
+    "verify": "node scripts/verify.mjs",
+    "frames": "node scripts/frames.mjs render",
+    "stills": "node scripts/frames.mjs stills",
+    "assemble": "node scripts/assemble.mjs",
+    "fast": "npm run timing && npm run frames && npm run assemble"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  }
+}

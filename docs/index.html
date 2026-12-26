@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f3eb" />
+    <meta
+      name="description"
+      content="从一个数据包开始，通过酒店和物流等生活类比理解互联网。"
+    />
+    <title>互联网究竟是如何运作的？ · Network 101</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong
+          ><svg aria-hidden="true" viewBox="0 0 40 30" width="31">
+            <rect
+              x="2"
+              y="2"
+              width="36"
+              height="26"
+              rx="5"
+              fill="#2b5bd7"
+              stroke="#242424"
+              stroke-width="2"
+            />
+            <path
+              d="M5 6L20 17L35 6"
+              fill="none"
+              stroke="white"
+              stroke-width="2.4"
+            /></svg
+          >Network <span>101</span></strong
+        >
+        <a href="https://github.com/Bruce666-ppp/network-101-animation"
+          >GitHub 源码 ↗</a
+        >
+      </header>
+      <div class="edition"><i></i> 无声版　/　12:56　/　1080p</div>
+      <h1>互联网究竟是如何运作的？</h1>
+      <p class="title" lang="en">How Does the Internet Actually Work?</p>
+      <div class="screen">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="./poster.png"
+          aria-label="Network 101 无声版，中英双语字幕动画"
+          src="./video/network-101.mp4"
+        >
+          浏览器不支持视频播放。<a href="./video/network-101.mp4" download
+            >下载 MP4</a
+          >
+        </video>
+      </div>
+      <p role="alert" hidden>
+        视频加载失败，请检查文件是否完整，或<a
+          href="https://raw.githubusercontent.com/Bruce666-ppp/network-101-animation/main/docs/video/network-101.mp4"
+          download
+          >下载 MP4 后播放</a
+        >。
+      </p>
+      <div class="links">
+        <span>字幕下载</span
+        ><a href="./subtitles/zh-CN.srt" download>中文 SRT</a
+        ><a href="./subtitles/en-US.srt" download>English SRT</a
+        ><a href="./subtitles/zh-CN.vtt" download>中文 VTT</a
+        ><a href="./subtitles/en-US.vtt" download>English VTT</a>
+      </div>
+      <section>
+        <p>
+          一部面向零基础观众的计算机网络科普动画。通过酒店、物流、保险箱等生活化类比，从一个数据包开始，理解互联网的工作原理。
+        </p>
+        <p lang="en">
+          A beginner-friendly animated explainer that introduces computer
+          networking through everyday analogies, from IP addresses and routing
+          to encryption and virtual private networks.
+        </p>
+      </section>
+      <footer>Network 101　·　从一个数据包开始，理解互联网。</footer>
+    </main>
+    <script>
+      const player = document.querySelector("video");
+      function showError() {
+        document.querySelector('[role="alert"]').hidden = false;
+      }
+      player.addEventListener("error", showError);
+      if (player.error) showError();
+    </script>
+  </body>
+</html>

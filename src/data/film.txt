@@ -1,0 +1,228 @@
+# 一条消息的旅程|A packet’s journey
+city|每天，我们都在使用互联网。|We use the internet every day.
+city|点一下发送，朋友的手机就响了。|Tap Send, and a friend’s phone lights up.
+city|这短短一瞬间，消息都经过了哪些地方？|Where did that message go in the blink of an eye?
+intro|今天，我们跟着一个数据包，去看看。|Let’s follow a packet and find out.
+intro|互联网究竟是如何运作的？|How does the internet actually work?
+world|互联网，是许许多多网络连接起来的系统。|The internet connects countless networks.
+world|家里的网络、公司的网络，都可以是其中一部分。|Your home and office networks can both be part of it.
+packet|一张照片、一段视频，往往会被拆成小块，|Photos and videos are often split into smaller pieces
+packet|装进一个个数据包，在网络里传送。|and sent across the network in packets.
+packet|你可以把数据包想成一封有地址的信。|Think of each packet as an addressed envelope.
+client|比如打开网页，发出请求的浏览器是客户端。|When you open a page, your browser is the client making a request.
+client|接收请求、提供内容的一方，就是服务器。|The server receives the request and supplies the content.
+client|可第一封信，该往哪儿寄呢？|So where should the first envelope go?
+# 地址与房间|IP addresses and ports
+city|把互联网想象成一座城市。|Imagine the internet as a city.
+city|街边的一栋栋酒店，就像联网的设备。|Think of its hotels as connected devices.
+hotel|快递员得先找对楼。我们要去的是十号。|First, the courier needs the right building. We want number ten.
+hotel|网络里，类似的线索叫作 IP 地址。|On a network, the equivalent clue is an IP address.
+interface|更准确地说，地址标识的是网络接口。|More precisely, the address identifies a network interface.
+interface|一台电脑既能插网线，又能用无线网络。|One computer might use both a cable and Wi-Fi.
+interface|这两个接口，就可能各有自己的地址。|Each interface can have an address of its own.
+rooms|找对了酒店，还得找到收件人的房间。|Now that we have the hotel, which room is the parcel for?
+rooms|看，前台要把信送进中间这间房。|Watch the clerk deliver it to the middle room.
+rooms|房间号，就好比通信里的端口号。|The room number is like a port number.
+ports|写在地址后面的八千，就是这里的目标端口。|The 8000 after the address is our destination port.
+ports|寄件人也得留下地址和端口，方便对方回信。|The sender includes an address and port for replies, too.
+ports|回信的时候，来源和目标正好调换位置。|In the reply, source and destination switch places.
+os|操作系统就像酒店里负责分信的工作人员。|The operating system acts like the hotel’s mail clerk.
+os|它结合协议、地址和端口等信息来分发数据。|It uses the protocol, addresses and ports to deliver the data.
+os|所以，一个端口并不固定对应一个程序。|A port doesn’t permanently belong to one program.
+# 园区与下一跳|Local networks and routing
+local|把镜头拉远一点。这几家酒店都在同一个园区。|Pull back a little. These hotels share a complex.
+local|园区内可以互相送信，这就像一个局域网。|They can exchange mail locally, much like a local area network.
+local|在同一个局域网里，数据可以在本地转交。|Within a LAN, traffic can be delivered locally.
+gate|如果收件人在园区以外呢？|What if the recipient is outside the complex?
+gate|包裹得先经过一个通向外面的出口。|The parcel first goes through an exit.
+gate|连接其他网络的这个出口，叫网关。|That exit to other networks is a gateway.
+road|出了园区，沿途还会经过几个物流站。|Beyond the gate, the parcel passes through sorting hubs.
+road|把道路换成连线，把物流站换成路由器。|Replace roads with links and sorting hubs with routers.
+route|每个路由器都有自己的路由表。|Each router has its own routing table.
+route|它查看目标地址，找出最匹配的目的网络。|It looks for the closest matching network for that address.
+route|去蓝色园区的这封信，下一跳该交给乙站。|For the blue complex, the next hop is hub B.
+route|乙站再查自己的表，继续往前送。|Hub B consults its own table and forwards the packet.
+route|一站接一站，数据就到了目的地。|Hop by hop, the packet reaches its destination.
+# 共用一个公网地址|Address translation
+space|我们常见的这种地址，属于第四版网际协议。|These familiar addresses belong to Internet Protocol version four.
+space|它用三十二个二进制位来表示一个地址。|IPv4 uses 32 bits per address.
+space|全部算下来，只有大约四十三亿种组合。|That gives roughly 4.3 billion combinations.
+space|其中还有一部分，留给了特殊用途。|Some are reserved for special uses.
+natcity|联网设备这么多，怎么办？|How do we accommodate so many devices?
+natcity|想象整个园区，对外只公布一个公共地址。|Imagine a complex with a single public mailing address.
+natcity|园区里，每栋楼却都有自己的内部编号。|Inside, each building has its own local number.
+natcity|不同园区，甚至可以重复使用同一套内部编号。|Separate complexes can reuse the same local numbers.
+desk|三间客房，同时向外寄信。|Three rooms send mail at the same time.
+desk|前台登记每一封信来自哪栋楼、哪个房间。|The desk records which building and room each letter came from.
+mapping|然后，给每条通信分配不同的对外编号。|It assigns a distinct external number to each exchange.
+mapping|出门时，三封信都写着同一个公网地址。|All three letters leave with the same public address.
+mapping|看，变的是外面的端口号。|Notice the different external port numbers.
+return|回信先送到这个公共地址。|Replies come back to the public address.
+return|前台查到对应的记录，就能把信送回原来的房间。|The desk looks up each entry and sends the reply to the right room.
+return|这就是网络地址转换的一种常见形式。|This is a common form of network address translation.
+nat|这里，地址和端口都参与了转换。|In this example, both addresses and ports are translated.
+nat|有些地址转换只改地址，不改端口。|Some forms of NAT change only the address.
+nat|至于允许谁进来，那是另一个问题。|Who is allowed in is a separate question.
+# 谁可以进来|Firewalls and relays
+pair|两台电脑分别在两个私人网络里。|Our computers are on separate private networks.
+pair|就像两位客人，住在不同的酒店园区。|Think of guests staying in different hotel complexes.
+fail|知道另一边的公共地址，就一定能寄到房间吗？|Does knowing the public address guarantee delivery to a room?
+fail|不一定。前台可能找不到对应的通信记录。|No. The front desk might have no matching entry.
+wall|还有一道安检门，叫作防火墙。|There’s also a security checkpoint called a firewall.
+wall|它按规则决定，哪些通信可以通过。|It applies rules to decide which traffic gets through.
+wall|地址转换负责改地址，防火墙负责检查通行权限。|NAT rewrites addresses. A firewall checks permissions.
+relay|有一种办法，是让双方都主动联系公共服务。|Both parties can reach out to a public service.
+relay|它可以协助交换连接信息。|It can help them exchange connection details.
+relay|必要时，还可以由中继服务器转送数据。|When needed, a relay server can forward the data.
+# 两端能否直接对话|Peer-to-peer communication
+direct|如果能直接对话，中继就不用一直转发了。|If the peers can talk directly, no ongoing relay is needed.
+direct|这种通信方式叫作点对点通信。|This is called peer-to-peer communication.
+discover|不过，电脑看到的内部地址，可能和外界看到的不同。|The address a computer sees locally may differ from what others see.
+discover|地址发现服务就像一面镜子。|An address discovery service acts like a mirror.
+discover|它告诉设备，这次通信在服务端看来，|It tells a device which address and port
+discover|来自哪个地址、哪个端口。|the service saw for that exchange.
+coord|协调服务则帮助双方交换这些信息。|A coordination service helps the peers share these details.
+hole|随后，双方尝试通信。|The two peers then try to communicate.
+hole|在一些网络里，两端会形成相应的映射。|On some networks, corresponding mappings form on both sides.
+hole|网络条件和访问规则都允许时，就有机会直连。|A direct path may work if conditions and policies allow.
+direct|直连的意思是，不用应用层中继一直帮忙转发。|Direct means no application relay needs to forward every packet.
+direct|沿途普通的路由器，照样在工作。|Ordinary routers still carry the traffic.
+udpHole|其中一种连接机制，叫作 UDP 打洞。|One such mechanism is UDP hole punching.
+udpHole|它不会破解防火墙，也无法保证每次都成功。|It neither defeats firewalls nor guarantees a connection.
+relay|如果直连失败，仍然可以使用中继。|If a direct path fails, a relay can still help.
+# 运输中的秘密|Encryption in transit
+plain|现在，信送得到，可内容安全吗？|The letter can reach its destination. Is its content safe?
+plain|比如这封信里写着，明天九点见。|Say it reads, “See you at nine tomorrow.”
+plain|如果有人途中拿到明文，就可能直接读出来。|Anyone who intercepts the plaintext might read it.
+safe|不妨给信加一个上锁的保险箱。|Let’s put the letter inside a locked safe.
+safe|加密就像上锁，把明文变成了密文。|Encryption turns plaintext into ciphertext, like locking the safe.
+cipher|没有正确的密钥，即使拿到箱子，|Without the right key, someone holding the safe
+cipher|也很难读懂里面的消息。|would find it very hard to read the message.
+unlock|收件人用正确的密钥解密，消息就恢复了。|The recipient decrypts it with the right key to recover the message.
+meta|但运送的时间、包裹的大小，可能仍然看得见。|Delivery times and parcel sizes may still be visible.
+meta|这类描述通信的线索，叫作元数据。|These details about the exchange are called metadata.
+meta|保护内容，并不意味着整场通信都隐形了。|Protecting the content doesn’t hide the entire exchange.
+# 共同的秘密|Key exchange
+secret|如果两台设备素未谋面，钥匙从哪来？|If the devices have never met, where does the key come from?
+secret|能不能不直接寄出秘密，就得到同一个秘密？|Can they agree on a secret without sending it directly?
+paint|我们用颜料做个类比。|Let’s try a paint analogy.
+paint|两边先拿到相同的公开颜色，黄色。|Both start with the same public color, yellow.
+mix|左边悄悄加一点蓝色，右边加一点红色。|One privately adds blue. The other privately adds red.
+swap|现在，双方交换已经混好的颜料。|Now they exchange their mixtures.
+remix|拿到对方的杯子，再加一次自己的秘密颜色。|Each adds their own secret color to the other person’s mixture.
+equal|你看，两边现在都有黄、蓝、红这三种成分。|Both now have yellow, blue and red.
+equal|顺序不同，最后得到的颜色却一样。|Different order, same final color.
+observer|旁观者只看到了公开色和交换的两杯颜料。|An observer saw only the public color and the exchanged mixtures.
+observer|在这个比喻里，很难把原来的秘密颜色分离出来。|In this analogy, separating out the secret colors is difficult.
+math|这就是迪菲和赫尔曼提出的密钥交换思想。|That illustrates the idea behind Diffie–Hellman key exchange.
+math|真实协议靠的是数学运算。颜料只是比喻。|Real protocols use mathematics. Paint is just an analogy.
+math|在合适的参数下，沿着箭头计算很容易。|With suitable parameters, the forward calculation is easy.
+math|只看公开结果，反过来求秘密却很困难。|Recovering the secret from the public result is hard.
+derive|双方得到的共享秘密，通常还要经过密钥派生，|The shared secret typically goes through key derivation
+derive|才能变成后续通信使用的密钥。|to produce keys for the conversation.
+# 对面真的是你吗|Authentication
+mitm|可就算有了秘密，怎么知道对面是谁？|Even with a shared secret, who is really on the other end?
+mitm|假设有人站在中间，分别冒充通信双方。|Imagine an impostor in the middle pretending to be each party.
+split|他和左边建立一条加密连接，和右边又建立一条。|The impostor sets up a separate encrypted link with each side.
+split|两段都加密了，中间的人却能读到消息。|Both legs are encrypted, yet the impostor can read the message.
+tamper|他甚至能把九点改成十一点，再递过去。|They could even change nine to eleven before passing it on.
+tamper|这就是中间人攻击。|This is a man-in-the-middle attack.
+goals|所以，安全通信要回答三个问题。|Secure communication must answer three questions.
+goals|别人能不能读懂？这是机密性。|Can others read it? That’s confidentiality.
+goals|内容被改过，能不能发现？这是完整性。|Can changes be detected? That’s integrity.
+goals|对方是谁？这就需要身份验证。|Who is the other party? That calls for authentication.
+keys|在公钥密码学里，设备可以有一对相关的密钥。|In public-key cryptography, a device can hold a related pair of keys.
+keys|公钥可以分享，私钥则留在设备里，妥善保管。|Share the public key and keep the private key safe on the device.
+cert|比如，浏览器会检查网站提供的证书，|For example, a browser checks a website’s certificate
+cert|核对域名和信任链，确认公钥的归属。|and verifies the domain and chain of trust to establish who owns the key.
+proof|网站可以用私钥签名，证明自己持有它。|A website can sign with its private key to prove possession.
+proof|浏览器用已验证的公钥检查签名。|The browser checks the signature with the verified public key.
+proof|冒充者拿不出相应的证明，验证就无法通过。|An impostor without that proof fails verification.
+# 一条通往校园的隧道|Virtual private networks
+vpn|提到 VPN，有人会想到翻墙。|Some people associate VPNs with bypassing internet restrictions.
+vpn|但实际上，VPN 不等于翻墙。|A VPN is not inherently a tool for bypassing internet restrictions.
+vpn|它的中文名称是虚拟私人网络。|VPN stands for virtual private network.
+overlay|它利用已有网络，建立一个逻辑上的私人网络。|It builds a logical private network over existing infrastructure.
+overlay|是否加密，取决于具体的实现。|Whether it uses encryption depends on the design.
+school|想象一下，你在学校查阅一份校园内部资料。|Imagine looking up a campus document at university.
+school|坐在图书馆里，一切正常。|Inside the library, it opens just fine.
+home|回到家里，同一份资料却没法直接打开了。|Back home, you can’t reach the same document directly.
+home|因为服务器只对特定范围的访问开放。|The server accepts requests only from certain networks or users.
+tunnel|这时，学校可能会提供校园 VPN 服务。|The university may offer a campus VPN.
+tunnel|在这个例子里，学生通过身份验证之后，|In this example, once the student is authenticated,
+tunnel|电脑和校园网关之间就建立起一条加密隧道。|an encrypted tunnel connects the computer to the campus gateway.
+tunnel|学生在家也能查阅获准使用的资料。|The student can now reach authorized resources from home.
+inside|我们把隧道里的一个包裹拆开来看。|Let’s take apart one parcel inside that tunnel.
+inside|最里面，是原来的数据和内层地址。|Inside are the original data and inner addresses.
+wrap|在这个例子里，它们被加密，装进新的运输箱。|Here they’re encrypted and packed inside a new box.
+wrap|箱子外面，写着隧道另一端的地址。|The outside shows the address at the far end of the tunnel.
+wrap|这种把数据一层层装起来的做法，叫封装。|Wrapping data in layers like this is called encapsulation.
+outer|沿途的普通路由器，按外面的地址转送箱子。|Routers along the path use the outer address to forward the box.
+outer|外层地址、时间和流量特征，仍然可能被观察到。|Outer addresses, timing and traffic patterns may still be visible.
+unwrap|箱子到达校园网关，外层包装就被移除。|At the campus gateway, the outer wrapper comes off.
+unwrap|网关验证并解密，再把原始数据包送往内部服务器。|The gateway verifies and decrypts the packet, then forwards it internally.
+exit|有些网络里，这样的节点也能充当网络出口，|In some designs, this node also acts as a network exit,
+exit|负责把数据转发到其他网络。|forwarding traffic to other networks.
+uses|校园资源访问、企业远程办公，都是常见的用途。|Campus access and remote work are common uses.
+law|在中国内地，未经许可使用非法定信道进行国际联网，|In mainland China, using unauthorized channels for international networking
+law|可能违反相关法律法规。|may violate applicable laws and regulations.
+law|请遵守所在地适用的法律法规。|Always comply with applicable local laws and regulations.
+vpn|技术本身与具体使用方式需要区分。|A technology and the way it is used should be distinguished.
+vpn|VPN 是一种网络技术。|A VPN is a networking technology.
+vpn|翻墙描述的是绕过网络访问限制的行为。|Bypassing internet restrictions describes a particular action.
+vpn|两者不能简单地画上等号。|The two are not the same thing.
+# 文件与实时通话|Choosing a transport
+office|换个场景，看看在家办公的一天。|Let’s follow someone working from home.
+office|通过经过身份验证的加密连接，|Over an authenticated, encrypted connection,
+office|员工能访问获准使用的公司文件。|an employee opens a file they’re authorized to use.
+file|这份文件，哪怕少了一小段，都可能打不开。|Even a small missing piece could make the file unreadable.
+tcp|这时可以用到传输控制协议，也就是 TCP。|This is where the Transmission Control Protocol, or TCP, can help.
+tcp|它给字节编号，让接收方能按顺序还原数据。|It numbers bytes so the receiver can put the data back in order.
+lost|看，第二段在路上丢了，第三段先到了。|Look. Segment two went missing and segment three arrived first.
+lost|接收方会确认，自己连续收到了哪里。|The receiver acknowledges how far it has received data in order.
+retry|发送方发现可能丢失的数据，就可以重传。|The sender can retransmit data it believes was lost.
+retry|这样，应用读到的是按顺序排列的字节流。|The application gets an ordered byte stream.
+retry|如果连接一直无法恢复，应用也可能收到错误。|If the connection can’t recover, the application may get an error.
+udp|可在实时通话里，一句话已经说完了，|In a live call, by the time a sentence is over,
+udp|迟到很久的一小段声音，用处可能就不大了。|a very late sound may no longer be useful.
+udp|另一种选择是用户数据报协议，也就是 UDP。|Another option is the User Datagram Protocol, or UDP.
+udp|它本身不保证送达，也不保证按顺序到达。|UDP itself guarantees neither delivery nor order.
+udp|应用可以根据需要，决定怎么处理迟到和丢失。|An application can decide how to handle loss and delays.
+compare|要不要等，要不要补，取决于通信的需求。|Whether to wait or recover data depends on the task.
+# 打开一个网页|From a name to a page
+browser|现在，把这些知识放在一起。|Let’s put the pieces together.
+browser|你在浏览器里输入网址，按下回车。|You type a web address into your browser and press Enter.
+browser|假设这是第一次访问，手里还没有可用的缓存。|Suppose this is your first visit and there’s nothing cached.
+dns|网址里好记的这个名字，叫域名。|The memorable name in the address is a domain name.
+dns|浏览器需要知道，这个名字对应哪些网络地址。|The browser needs network addresses for that name.
+dns|域名系统，就像一本分布在各处的通讯录。|The Domain Name System works like a distributed directory.
+resolve|解析器会查找相应的记录，返回一个或多个地址。|A resolver looks up the records and returns one or more addresses.
+resolve|浏览器从中选择一个，准备联系服务器。|The browser chooses one and prepares to contact the server.
+connect|这一次，我们看一条基于 TCP 的安全连接。|This time, let’s follow a secure connection over TCP.
+connect|双方先交换连接信息，确认彼此可以收发数据。|The endpoints exchange information and confirm they can communicate.
+tls|随后，传输层安全协议开始工作。|Next comes Transport Layer Security, or TLS.
+tls|浏览器验证服务器身份，双方协商出会话密钥。|The browser authenticates the server and the two establish session keys.
+tls|接下来的通信，既能加密，又能检测篡改。|Subsequent traffic is encrypted and protected against tampering.
+http|浏览器要说的话其实很简单，请把首页给我。|The browser’s message is simple. Please send me the home page.
+http|这种请求和响应，遵循超文本传输协议。|These requests and responses follow the Hypertext Transfer Protocol.
+https|用安全连接保护这些消息，就是我们熟悉的 HTTPS。|Protecting those messages with a secure connection gives us HTTPS.
+journey|请求被装进数据包，经过家庭网关和地址转换。|Packets carrying the request pass through the home gateway and NAT.
+journey|路由器一站一站接力，送到服务器。|Routers forward them hop by hop to the server.
+response|服务器找到首页，返回状态和网页内容。|The server returns a status and the home page content.
+response|返回的数据包，不一定沿原路回来。|The return packets needn’t follow the same route.
+draw|浏览器收到数据，还可能继续请求图片和样式。|The browser may request more resources, such as images and styles.
+draw|最后，把文字和图形排好，画到屏幕上。|Finally, it lays out the text and graphics and paints the page.
+h3|刚才只是一种常见的路线。|That was one common path.
+h3|第三版超文本传输协议采用的是另一种传输协议。|HTTP/3 uses a different transport called QUIC.
+h3|它建立在 UDP 之上，整合了安全握手，|QUIC runs over UDP and integrates a secure handshake
+h3|也能为网页提供可靠的数据流。|while providing reliable streams for the web.
+h3|所以，安全地打开网页，并不一定要用 TCP。|So secure web browsing doesn’t always require TCP.
+# 从一个数据包开始|One packet at a time
+city|还记得出发时那封小小的信吗？|Remember the little envelope we started with?
+recap|地址帮它找到楼，端口帮它找到房间。|An address finds the building. A port helps find the room.
+recap|前台记住了回信该交给谁。|The front desk remembers where replies should go.
+recap|沿途的物流站，每次帮它选择下一站。|Sorting hubs choose the next stop along the way.
+recap|锁保护里面的内容，身份验证帮我们认清对方。|Locks protect the contents. Authentication identifies the other party.
+world|这些看似平常的动作，在无数设备之间不断发生。|These ordinary exchanges happen across countless devices.
+world|它们共同构成了我们每天使用的互联网。|Together, they make up the internet we use every day.
+end|从一个数据包开始，理解互联网。|Understand the Internet, One Packet at a Time.

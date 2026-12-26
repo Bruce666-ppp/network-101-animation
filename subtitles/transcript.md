@@ -1,0 +1,79 @@
+# Network 101 · 互联网究竟是如何运作的？
+
+## 01　一条消息的旅程 · A packet’s journey　00:00:00.000
+
+每天，我们都在使用互联网。点一下发送，朋友的手机就响了。这短短一瞬间，消息都经过了哪些地方？今天，我们跟着一个数据包，去看看。互联网究竟是如何运作的？互联网，是许许多多网络连接起来的系统。家里的网络、公司的网络，都可以是其中一部分。一张照片、一段视频，往往会被拆成小块，装进一个个数据包，在网络里传送。你可以把数据包想成一封有地址的信。比如打开网页，发出请求的浏览器是客户端。接收请求、提供内容的一方，就是服务器。可第一封信，该往哪儿寄呢？
+
+We use the internet every day. Tap Send, and a friend’s phone lights up. Where did that message go in the blink of an eye? Let’s follow a packet and find out. How does the internet actually work? The internet connects countless networks. Your home and office networks can both be part of it. Photos and videos are often split into smaller pieces and sent across the network in packets. Think of each packet as an addressed envelope. When you open a page, your browser is the client making a request. The server receives the request and supplies the content. So where should the first envelope go?
+
+## 02　地址与房间 · IP addresses and ports　00:00:46.300
+
+把互联网想象成一座城市。街边的一栋栋酒店，就像联网的设备。快递员得先找对楼。我们要去的是十号。网络里，类似的线索叫作 IP 地址。更准确地说，地址标识的是网络接口。一台电脑既能插网线，又能用无线网络。这两个接口，就可能各有自己的地址。找对了酒店，还得找到收件人的房间。看，前台要把信送进中间这间房。房间号，就好比通信里的端口号。写在地址后面的八千，就是这里的目标端口。寄件人也得留下地址和端口，方便对方回信。回信的时候，来源和目标正好调换位置。操作系统就像酒店里负责分信的工作人员。它结合协议、地址和端口等信息来分发数据。所以，一个端口并不固定对应一个程序。
+
+Imagine the internet as a city. Think of its hotels as connected devices. First, the courier needs the right building. We want number ten. On a network, the equivalent clue is an IP address. More precisely, the address identifies a network interface. One computer might use both a cable and Wi-Fi. Each interface can have an address of its own. Now that we have the hotel, which room is the parcel for? Watch the clerk deliver it to the middle room. The room number is like a port number. The 8000 after the address is our destination port. The sender includes an address and port for replies, too. In the reply, source and destination switch places. The operating system acts like the hotel’s mail clerk. It uses the protocol, addresses and ports to deliver the data. A port doesn’t permanently belong to one program.
+
+## 03　园区与下一跳 · Local networks and routing　00:01:43.900
+
+把镜头拉远一点。这几家酒店都在同一个园区。园区内可以互相送信，这就像一个局域网。在同一个局域网里，数据可以在本地转交。如果收件人在园区以外呢？包裹得先经过一个通向外面的出口。连接其他网络的这个出口，叫网关。出了园区，沿途还会经过几个物流站。把道路换成连线，把物流站换成路由器。每个路由器都有自己的路由表。它查看目标地址，找出最匹配的目的网络。去蓝色园区的这封信，下一跳该交给乙站。乙站再查自己的表，继续往前送。一站接一站，数据就到了目的地。
+
+Pull back a little. These hotels share a complex. They can exchange mail locally, much like a local area network. Within a LAN, traffic can be delivered locally. What if the recipient is outside the complex? The parcel first goes through an exit. That exit to other networks is a gateway. Beyond the gate, the parcel passes through sorting hubs. Replace roads with links and sorting hubs with routers. Each router has its own routing table. It looks for the closest matching network for that address. For the blue complex, the next hop is hub B. Hub B consults its own table and forwards the packet. Hop by hop, the packet reaches its destination.
+
+## 04　共用一个公网地址 · Address translation　00:02:29.967
+
+我们常见的这种地址，属于第四版网际协议。它用三十二个二进制位来表示一个地址。全部算下来，只有大约四十三亿种组合。其中还有一部分，留给了特殊用途。联网设备这么多，怎么办？想象整个园区，对外只公布一个公共地址。园区里，每栋楼却都有自己的内部编号。不同园区，甚至可以重复使用同一套内部编号。三间客房，同时向外寄信。前台登记每一封信来自哪栋楼、哪个房间。然后，给每条通信分配不同的对外编号。出门时，三封信都写着同一个公网地址。看，变的是外面的端口号。回信先送到这个公共地址。前台查到对应的记录，就能把信送回原来的房间。这就是网络地址转换的一种常见形式。这里，地址和端口都参与了转换。有些地址转换只改地址，不改端口。至于允许谁进来，那是另一个问题。
+
+These familiar addresses belong to Internet Protocol version four. IPv4 uses 32 bits per address. That gives roughly 4.3 billion combinations. Some are reserved for special uses. How do we accommodate so many devices? Imagine a complex with a single public mailing address. Inside, each building has its own local number. Separate complexes can reuse the same local numbers. Three rooms send mail at the same time. The desk records which building and room each letter came from. It assigns a distinct external number to each exchange. All three letters leave with the same public address. Notice the different external port numbers. Replies come back to the public address. The desk looks up each entry and sends the reply to the right room. This is a common form of network address translation. In this example, both addresses and ports are translated. Some forms of NAT change only the address. Who is allowed in is a separate question.
+
+## 05　谁可以进来 · Firewalls and relays　00:03:35.500
+
+两台电脑分别在两个私人网络里。就像两位客人，住在不同的酒店园区。知道另一边的公共地址，就一定能寄到房间吗？不一定。前台可能找不到对应的通信记录。还有一道安检门，叫作防火墙。它按规则决定，哪些通信可以通过。地址转换负责改地址，防火墙负责检查通行权限。有一种办法，是让双方都主动联系公共服务。它可以协助交换连接信息。必要时，还可以由中继服务器转送数据。
+
+Our computers are on separate private networks. Think of guests staying in different hotel complexes. Does knowing the public address guarantee delivery to a room? No. The front desk might have no matching entry. There’s also a security checkpoint called a firewall. It applies rules to decide which traffic gets through. NAT rewrites addresses. A firewall checks permissions. Both parties can reach out to a public service. It can help them exchange connection details. When needed, a relay server can forward the data.
+
+## 06　两端能否直接对话 · Peer-to-peer communication　00:04:12.567
+
+如果能直接对话，中继就不用一直转发了。这种通信方式叫作点对点通信。不过，电脑看到的内部地址，可能和外界看到的不同。地址发现服务就像一面镜子。它告诉设备，这次通信在服务端看来，来自哪个地址、哪个端口。协调服务则帮助双方交换这些信息。随后，双方尝试通信。在一些网络里，两端会形成相应的映射。网络条件和访问规则都允许时，就有机会直连。直连的意思是，不用应用层中继一直帮忙转发。沿途普通的路由器，照样在工作。其中一种连接机制，叫作 UDP 打洞。它不会破解防火墙，也无法保证每次都成功。如果直连失败，仍然可以使用中继。
+
+If the peers can talk directly, no ongoing relay is needed. This is called peer-to-peer communication. The address a computer sees locally may differ from what others see. An address discovery service acts like a mirror. It tells a device which address and port the service saw for that exchange. A coordination service helps the peers share these details. The two peers then try to communicate. On some networks, corresponding mappings form on both sides. A direct path may work if conditions and policies allow. Direct means no application relay needs to forward every packet. Ordinary routers still carry the traffic. One such mechanism is UDP hole punching. It neither defeats firewalls nor guarantees a connection. If a direct path fails, a relay can still help.
+
+## 07　运输中的秘密 · Encryption in transit　00:05:05.867
+
+现在，信送得到，可内容安全吗？比如这封信里写着，明天九点见。如果有人途中拿到明文，就可能直接读出来。不妨给信加一个上锁的保险箱。加密就像上锁，把明文变成了密文。没有正确的密钥，即使拿到箱子，也很难读懂里面的消息。收件人用正确的密钥解密，消息就恢复了。但运送的时间、包裹的大小，可能仍然看得见。这类描述通信的线索，叫作元数据。保护内容，并不意味着整场通信都隐形了。
+
+The letter can reach its destination. Is its content safe? Say it reads, “See you at nine tomorrow.” Anyone who intercepts the plaintext might read it. Let’s put the letter inside a locked safe. Encryption turns plaintext into ciphertext, like locking the safe. Without the right key, someone holding the safe would find it very hard to read the message. The recipient decrypts it with the right key to recover the message. Delivery times and parcel sizes may still be visible. These details about the exchange are called metadata. Protecting the content doesn’t hide the entire exchange.
+
+## 08　共同的秘密 · Key exchange　00:05:44.167
+
+如果两台设备素未谋面，钥匙从哪来？能不能不直接寄出秘密，就得到同一个秘密？我们用颜料做个类比。两边先拿到相同的公开颜色，黄色。左边悄悄加一点蓝色，右边加一点红色。现在，双方交换已经混好的颜料。拿到对方的杯子，再加一次自己的秘密颜色。你看，两边现在都有黄、蓝、红这三种成分。顺序不同，最后得到的颜色却一样。旁观者只看到了公开色和交换的两杯颜料。在这个比喻里，很难把原来的秘密颜色分离出来。这就是迪菲和赫尔曼提出的密钥交换思想。真实协议靠的是数学运算。颜料只是比喻。在合适的参数下，沿着箭头计算很容易。只看公开结果，反过来求秘密却很困难。双方得到的共享秘密，通常还要经过密钥派生，才能变成后续通信使用的密钥。
+
+If the devices have never met, where does the key come from? Can they agree on a secret without sending it directly? Let’s try a paint analogy. Both start with the same public color, yellow. One privately adds blue. The other privately adds red. Now they exchange their mixtures. Each adds their own secret color to the other person’s mixture. Both now have yellow, blue and red. Different order, same final color. An observer saw only the public color and the exchanged mixtures. In this analogy, separating out the secret colors is difficult. That illustrates the idea behind Diffie–Hellman key exchange. Real protocols use mathematics. Paint is just an analogy. With suitable parameters, the forward calculation is easy. Recovering the secret from the public result is hard. The shared secret typically goes through key derivation to produce keys for the conversation.
+
+## 09　对面真的是你吗 · Authentication　00:06:46.400
+
+可就算有了秘密，怎么知道对面是谁？假设有人站在中间，分别冒充通信双方。他和左边建立一条加密连接，和右边又建立一条。两段都加密了，中间的人却能读到消息。他甚至能把九点改成十一点，再递过去。这就是中间人攻击。所以，安全通信要回答三个问题。别人能不能读懂？这是机密性。内容被改过，能不能发现？这是完整性。对方是谁？这就需要身份验证。在公钥密码学里，设备可以有一对相关的密钥。公钥可以分享，私钥则留在设备里，妥善保管。比如，浏览器会检查网站提供的证书，核对域名和信任链，确认公钥的归属。网站可以用私钥签名，证明自己持有它。浏览器用已验证的公钥检查签名。冒充者拿不出相应的证明，验证就无法通过。
+
+Even with a shared secret, who is really on the other end? Imagine an impostor in the middle pretending to be each party. The impostor sets up a separate encrypted link with each side. Both legs are encrypted, yet the impostor can read the message. They could even change nine to eleven before passing it on. This is a man-in-the-middle attack. Secure communication must answer three questions. Can others read it? That’s confidentiality. Can changes be detected? That’s integrity. Who is the other party? That calls for authentication. In public-key cryptography, a device can hold a related pair of keys. Share the public key and keep the private key safe on the device. For example, a browser checks a website’s certificate and verifies the domain and chain of trust to establish who owns the key. A website can sign with its private key to prove possession. The browser checks the signature with the verified public key. An impostor without that proof fails verification.
+
+## 10　一条通往校园的隧道 · Virtual private networks　00:07:48.233
+
+提到 VPN，有人会想到翻墙。但实际上，VPN 不等于翻墙。它的中文名称是虚拟私人网络。它利用已有网络，建立一个逻辑上的私人网络。是否加密，取决于具体的实现。想象一下，你在学校查阅一份校园内部资料。坐在图书馆里，一切正常。回到家里，同一份资料却没法直接打开了。因为服务器只对特定范围的访问开放。这时，学校可能会提供校园 VPN 服务。在这个例子里，学生通过身份验证之后，电脑和校园网关之间就建立起一条加密隧道。学生在家也能查阅获准使用的资料。我们把隧道里的一个包裹拆开来看。最里面，是原来的数据和内层地址。在这个例子里，它们被加密，装进新的运输箱。箱子外面，写着隧道另一端的地址。这种把数据一层层装起来的做法，叫封装。沿途的普通路由器，按外面的地址转送箱子。外层地址、时间和流量特征，仍然可能被观察到。箱子到达校园网关，外层包装就被移除。网关验证并解密，再把原始数据包送往内部服务器。有些网络里，这样的节点也能充当网络出口，负责把数据转发到其他网络。校园资源访问、企业远程办公，都是常见的用途。在中国内地，未经许可使用非法定信道进行国际联网，可能违反相关法律法规。请遵守所在地适用的法律法规。技术本身与具体使用方式需要区分。VPN 是一种网络技术。翻墙描述的是绕过网络访问限制的行为。两者不能简单地画上等号。
+
+Some people associate VPNs with bypassing internet restrictions. A VPN is not inherently a tool for bypassing internet restrictions. VPN stands for virtual private network. It builds a logical private network over existing infrastructure. Whether it uses encryption depends on the design. Imagine looking up a campus document at university. Inside the library, it opens just fine. Back home, you can’t reach the same document directly. The server accepts requests only from certain networks or users. The university may offer a campus VPN. In this example, once the student is authenticated, an encrypted tunnel connects the computer to the campus gateway. The student can now reach authorized resources from home. Let’s take apart one parcel inside that tunnel. Inside are the original data and inner addresses. Here they’re encrypted and packed inside a new box. The outside shows the address at the far end of the tunnel. Wrapping data in layers like this is called encapsulation. Routers along the path use the outer address to forward the box. Outer addresses, timing and traffic patterns may still be visible. At the campus gateway, the outer wrapper comes off. The gateway verifies and decrypts the packet, then forwards it internally. In some designs, this node also acts as a network exit, forwarding traffic to other networks. Campus access and remote work are common uses. In mainland China, using unauthorized channels for international networking may violate applicable laws and regulations. Always comply with applicable local laws and regulations. A technology and the way it is used should be distinguished. A VPN is a networking technology. Bypassing internet restrictions describes a particular action. The two are not the same thing.
+
+## 11　文件与实时通话 · Choosing a transport　00:09:38.800
+
+换个场景，看看在家办公的一天。通过经过身份验证的加密连接，员工能访问获准使用的公司文件。这份文件，哪怕少了一小段，都可能打不开。这时可以用到传输控制协议，也就是 TCP。它给字节编号，让接收方能按顺序还原数据。看，第二段在路上丢了，第三段先到了。接收方会确认，自己连续收到了哪里。发送方发现可能丢失的数据，就可以重传。这样，应用读到的是按顺序排列的字节流。如果连接一直无法恢复，应用也可能收到错误。可在实时通话里，一句话已经说完了，迟到很久的一小段声音，用处可能就不大了。另一种选择是用户数据报协议，也就是 UDP。它本身不保证送达，也不保证按顺序到达。应用可以根据需要，决定怎么处理迟到和丢失。要不要等，要不要补，取决于通信的需求。
+
+Let’s follow someone working from home. Over an authenticated, encrypted connection, an employee opens a file they’re authorized to use. Even a small missing piece could make the file unreadable. This is where the Transmission Control Protocol, or TCP, can help. It numbers bytes so the receiver can put the data back in order. Look. Segment two went missing and segment three arrived first. The receiver acknowledges how far it has received data in order. The sender can retransmit data it believes was lost. The application gets an ordered byte stream. If the connection can’t recover, the application may get an error. In a live call, by the time a sentence is over, a very late sound may no longer be useful. Another option is the User Datagram Protocol, or UDP. UDP itself guarantees neither delivery nor order. An application can decide how to handle loss and delays. Whether to wait or recover data depends on the task.
+
+## 12　打开一个网页 · From a name to a page　00:10:42.467
+
+现在，把这些知识放在一起。你在浏览器里输入网址，按下回车。假设这是第一次访问，手里还没有可用的缓存。网址里好记的这个名字，叫域名。浏览器需要知道，这个名字对应哪些网络地址。域名系统，就像一本分布在各处的通讯录。解析器会查找相应的记录，返回一个或多个地址。浏览器从中选择一个，准备联系服务器。这一次，我们看一条基于 TCP 的安全连接。双方先交换连接信息，确认彼此可以收发数据。随后，传输层安全协议开始工作。浏览器验证服务器身份，双方协商出会话密钥。接下来的通信，既能加密，又能检测篡改。浏览器要说的话其实很简单，请把首页给我。这种请求和响应，遵循超文本传输协议。用安全连接保护这些消息，就是我们熟悉的 HTTPS。请求被装进数据包，经过家庭网关和地址转换。路由器一站一站接力，送到服务器。服务器找到首页，返回状态和网页内容。返回的数据包，不一定沿原路回来。浏览器收到数据，还可能继续请求图片和样式。最后，把文字和图形排好，画到屏幕上。刚才只是一种常见的路线。第三版超文本传输协议采用的是另一种传输协议。它建立在 UDP 之上，整合了安全握手，也能为网页提供可靠的数据流。所以，安全地打开网页，并不一定要用 TCP。
+
+Let’s put the pieces together. You type a web address into your browser and press Enter. Suppose this is your first visit and there’s nothing cached. The memorable name in the address is a domain name. The browser needs network addresses for that name. The Domain Name System works like a distributed directory. A resolver looks up the records and returns one or more addresses. The browser chooses one and prepares to contact the server. This time, let’s follow a secure connection over TCP. The endpoints exchange information and confirm they can communicate. Next comes Transport Layer Security, or TLS. The browser authenticates the server and the two establish session keys. Subsequent traffic is encrypted and protected against tampering. The browser’s message is simple. Please send me the home page. These requests and responses follow the Hypertext Transfer Protocol. Protecting those messages with a secure connection gives us HTTPS. Packets carrying the request pass through the home gateway and NAT. Routers forward them hop by hop to the server. The server returns a status and the home page content. The return packets needn’t follow the same route. The browser may request more resources, such as images and styles. Finally, it lays out the text and graphics and paints the page. That was one common path. HTTP/3 uses a different transport called QUIC. QUIC runs over UDP and integrates a secure handshake while providing reliable streams for the web. So secure web browsing doesn’t always require TCP.
+
+## 13　从一个数据包开始 · One packet at a time　00:12:25.633
+
+还记得出发时那封小小的信吗？地址帮它找到楼，端口帮它找到房间。前台记住了回信该交给谁。沿途的物流站，每次帮它选择下一站。锁保护里面的内容，身份验证帮我们认清对方。这些看似平常的动作，在无数设备之间不断发生。它们共同构成了我们每天使用的互联网。从一个数据包开始，理解互联网。
+
+Remember the little envelope we started with? An address finds the building. A port helps find the room. The front desk remembers where replies should go. Sorting hubs choose the next stop along the way. Locks protect the contents. Authentication identifies the other party. These ordinary exchanges happen across countless devices. Together, they make up the internet we use every day. Understand the Internet, One Packet at a Time.

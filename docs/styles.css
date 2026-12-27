@@ -148,3 +148,43 @@ video {
     border-radius: 11px;
   }
 }
+
+.downloads {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin: 29px auto 0;
+  color: #555c67;
+  font-size: 14px;
+}
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  background: #2053ce;
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.download:hover {
+  color: white;
+  background: #143c9e;
+}
+a:focus-visible,
+video:focus-visible {
+  outline: 3px solid #df7b20;
+  outline-offset: 3px;
+}
+@media (max-width: 570px) {
+  .downloads {
+    flex-direction: column;
+  }
+  .links a {
+    padding: 6px 0;
+  }
+}

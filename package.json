@@ -1,19 +1,15 @@
 {
   "name": "network-101-animation",
-  "version": "2.0.0",
-  "description": "An open-source bilingual animated explainer of computer networking through everyday analogies, built with Remotion.",
+  "version": "1.0.0",
+  "description": "Network 101 | An illustrated journey through internet protocols, narrated in Mandarin with Chinese and English captions.",
   "scripts": {
-    "timing": "node scripts/timing.mjs",
-    "start": "npm run timing && remotion studio src/Root.tsx",
-    "render": "npm run timing && remotion render src/Root.tsx Network101 output/Network101.mp4",
-    "poster": "remotion still src/Root.tsx Poster docs/poster.png",
-    "check": "tsc --noEmit",
-    "web": "node scripts/web.mjs",
-    "verify": "node scripts/verify.mjs",
-    "frames": "node scripts/frames.mjs render",
+    "start": "remotion studio src/Root.tsx",
+    "check": "tsc --noEmit && node scripts/check-time.mjs && node scripts/archive.mjs check",
+    "render": "node scripts/frames.mjs render",
     "stills": "node scripts/frames.mjs stills",
     "assemble": "node scripts/assemble.mjs",
-    "fast": "npm run timing && npm run frames && npm run assemble"
+    "site": "node scripts/archive.mjs site",
+    "verify": "node scripts/archive.mjs verify"
   },
   "keywords": [],
   "author": "",
@@ -31,5 +27,6 @@
     "@napi-rs/canvas": "^1.2.1",
     "esbuild": "^0.28.2",
     "prettier": "^3.10.3"
-  }
+  },
+  "private": true
 }

@@ -5,4 +5,4 @@ Config.setVideoImageFormat("jpeg");
 Config.setJpegQuality(97);
 Config.setConcurrency(6);
 Config.setCrf(16);
-Config.setMuted(true);
+Config.setAudioCodec("aac");

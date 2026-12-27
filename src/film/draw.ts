@@ -37,8 +37,32 @@ const pad = (v: number) => String(v).padStart(2, "0");
 export function draw(g: Ink, img: Art, f: number, poster = false) {
   const c = data.cues.find((c) => c.end > f) ?? data.cues.at(-1)!;
   const { n, j, shot, zh, en, inFrame, outFrame, step } = c,
-    track = data.tracks[n - 1];
-  const t = clamp((f - c.start) / (c.end - c.start)),
+    track = data.tracks.find((tr) => tr.n === n)!;
+  const on = (word: string) => {
+    const loc = zh.indexOf(word);
+    return loc < 0
+      ? c.at
+      : (c.units[(zh.slice(0, loc).match(/[a-zA-Z0-9一-龥]/g) || []).length] ??
+          c.at);
+  };
+  const speech = (id: string) => data.cues.find((v) => v.id === id) ?? c;
+  const pop =
+    E((f - c.at + 3) / 8) *
+    (1 - E((f - c.till - 4) / 11)) *
+    (0.94 + 0.06 * (1 - E(Math.abs(f - c.accent) / 9)));
+  const beatPhase = (((f / 30 - data.beat0) * data.bpm) / 60 + 1) % 1;
+  const beat = 1 - E(beatPhase * 2.6);
+  const lead = Math.max(c.start, Math.round(c.spokenIn * 30) - 3);
+  const stop = Math.min(c.end, Math.round(c.spokenOut * 30) + 3);
+  const pivot = Math.max(lead + 3, Math.min(stop - 3, (c.at + c.till) * 0.5));
+  const base = clamp((f - lead) / Math.max(1, stop - lead));
+  const t = clamp(
+      0.56 * base +
+        0.44 *
+          (f <= pivot
+            ? 0.5 * clamp((f - lead) / (pivot - lead))
+            : 0.5 + 0.5 * clamp((f - pivot) / (stop - pivot))),
+    ),
     p = E(t),
     u = clamp((f - inFrame) / (outFrame - inFrame)),
     q = E(u),
@@ -221,7 +245,13 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       mode === "tunnel" ? 3 : 5,
       color === red ? [12, 16] : [],
     );
-    if (kind) model(kind, mix(x, X, r), mix(y, Y, r) - 6, scale, "", false);
+    if (kind) {
+      const cur = mix(x, X, r),
+        cy = mix(y, Y, r);
+      const halo = 0.16 * Math.sin(Math.PI * r);
+      layer(halo, () => oval(cur, cy, scale * 0.56, scale * 0.56, color));
+      model(kind, cur, cy - 6, scale * (1 + 0.055 * pop), "", false);
+    }
   }
   function chain(
     ids: string,
@@ -309,7 +339,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
     ];
     for (const [id, x, y, s] of pts) model(id, x, y, s);
     if (!hero) {
-      const a = -765 + 1530 * p;
+      const a = -710 + 1420 * u;
       model("truck", a, a * 0.14 + 105, 89);
       model("mail", -a, -a * 0.14 - 131, 102, "", false);
     }
@@ -342,7 +372,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
   const clean = shot === "intro" || shot === "end";
   if (!clean) {
     text(pad(n), 160, 85, 62, blue);
-    line(232, 57, 232, 112, gold, 5);
+    line(232, 57 - 5 * beat, 232, 112 + 5 * beat, gold, 5);
     text(track.title, 267, 76, 38, navy, 700, "left");
     text(track.english, 268, 119, 24, muted, 400, "left");
     brand(1651, 87, 35);
@@ -357,10 +387,13 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       blue,
     );
   }
-  const alpha = Math.min(1, (f - inFrame + 1) / 7, (outFrame - f) / 6);
+  const alpha =
+    shot === "end"
+      ? 1
+      : Math.min(1, 0.46 + (f - inFrame + 1) / 8, 0.48 + (outFrame - f) / 7);
   g.save();
   g.globalAlpha = alpha;
-  g.translate(0, 14 * (1 - first));
+  g.translate(0, 17 * (1 - first));
   g.beginPath();
   g.rect(0, 143, 1920, 647);
   g.clip();
@@ -371,7 +404,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       g.translate(960, 468);
       g.scale(0.96 + 0.04 * q, 0.96 + 0.04 * q);
       g.translate(-960, -468);
-      brand(904, 341, 147);
+      brand(937, 341, 147);
       text(
         shot === "intro"
           ? "互联网究竟是如何运作的？"
@@ -395,15 +428,19 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
     case "world":
     case "recap":
       if (n === 1 && shot === "city") {
-        const zoom = E((f - 105) / 90),
-          arrive = E((f - 117) / 54),
-          ping = E((f - 111) / 27);
+        const send = speech("01.02"),
+          hit = send.units[2],
+          receive = send.units[9];
+        const zoom = E((f - hit) / (outFrame - hit - 5)),
+          arrive = E((f - hit) / Math.max(18, receive - hit)),
+          ping = E((f - hit + 5) / 11),
+          spread = E((f - send.start + 23) / 22);
         layer(zoom, () => city(1.18 - 0.39 * zoom, 0));
         for (let i = 0; i < 2; i++) {
-          const appear = i ? E((f - 60) / 48) : 1;
-          layer(appear * (1 - E((f - 191) / 40)), () => {
+          const appear = i ? spread : 1;
+          layer(appear * (1 - E((f - receive - 3) / 23)), () => {
             g.save();
-            g.translate(i ? 1570 : 960 - 610 * E((f - 60) / 48), 452);
+            g.translate(i ? 1570 : 960 - 610 * spread, 452);
             const sc = (1 - 0.57 * zoom) * (0.86 + 0.14 * E(f / 23));
             g.scale(sc, sc);
             shadow(0, 288, 422);
@@ -437,7 +474,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
               31,
               white,
             );
-            if (!i && f > 103 && f < 132) {
+            if (!i && f > hit - 6 && f < hit + 9) {
               layer(1 - ping, () => {
                 g.beginPath();
                 g.arc(69, 159, 10 + ping * 61, 0, Math.PI * 2);
@@ -449,8 +486,8 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
             g.restore();
           });
         }
-        if (f > 114 && f < 186)
-          layer(E((f - 114) / 9) * (1 - E((f - 171) / 15)), () => {
+        if (f > hit - 3 && f < receive + 7)
+          layer(E((f - hit + 3) / 6) * (1 - E((f - receive) / 7)), () => {
             model(
               "mail",
               444 + 1030 * arrive,
@@ -469,16 +506,40 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
           960,
           209,
         );
-      if (shot === "world") pill("互联网   /   Internet", 960, 209);
+      if (shot === "world") {
+        pill("互联网   /   Internet", 960, 209);
+        const points = [
+          [416, 497],
+          [782, 353],
+          [1229, 534],
+          [1354, 650],
+          [1510, 430],
+        ];
+        for (let i = 1; i < points.length; i++) {
+          const [x, y] = points[i - 1],
+            [X, Y] = points[i],
+            r = E(5 * u - i + 1);
+          layer(0.8 * r, () => {
+            line(x, y, mix(x, X, r), mix(y, Y, r), white, 10);
+            line(x, y, mix(x, X, r), mix(y, Y, r), blue, 4);
+            oval(X, Y, 11, 11, blue);
+            oval(X, Y, 5 + beat * 2, 5 + beat * 2, white);
+          });
+        }
+      }
       break;
     case "packet":
       sub("从一封信到许多小包", "数据包   /   Packet");
       for (let i = 0; i < 5; i++) {
-        const s = E((u - 0.055 * i) * 2.5);
+        const s = E((f - speech("01.08").at + 11 - i * 3) / 21);
         model(
           "mail",
           960 + (i - 2) * 311 * s,
-          505 + 22 * Math.sin(i + f * 0.05) * s,
+          505 +
+            22 * Math.sin(i + f * 0.05) * s -
+            (step > 0
+              ? 44 * Math.pow(Math.sin(Math.PI * clamp(1.9 * t - i * 0.21)), 2)
+              : 0),
           340 - 123 * s,
         );
         layer(s, () => text(pad(i + 1), 960 + (i - 2) * 311, 696, 28, blue));
@@ -505,7 +566,11 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       city(1.06 + 0.2 * q, 0);
       layer(0.62 * q, () => rect(0, 140, 1920, 660, 0, paper));
       model("hotel", 947, 482, 285 + 223 * q);
-      pill(step ? "192.168.1.10" : "10 号", 959, 213);
+      {
+        const r = step ? E((f - c.at + 10) / 15) : 0;
+        layer(1 - r, () => pill("10 号", 959, 213 - 26 * r));
+        layer(r, () => pill("192.168.1.10", 959, 240 - 27 * r));
+      }
       break;
     case "interface":
       sub(
@@ -515,7 +580,16 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       model("computer", 559, 484, 407);
       for (let i = 0; i < 2; i++) {
         const y = 414 + i * 167;
-        path(765, 493, 1125, y, p, i ? mint : blue, "", 0);
+        path(
+          765,
+          493,
+          1125,
+          y,
+          step === 1 ? E((f - on(i ? "无线" : "网线") + 4) / 15) : p,
+          i ? mint : blue,
+          "mail",
+          70,
+        );
         rect(1110, y - 54, 516, 106, 24, white);
         text(i ? "无线接口" : "有线接口", 1234, y, 32);
         text(i ? "192.168.2.7" : "192.168.1.10", 1468, y, 33, blue);
@@ -526,13 +600,35 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       for (let i = 0; i < 3; i++) {
         layer(i === 1 ? 1 : 1 - 0.65 * q, () => {
           model("room", 459 + i * 501, 478, 332 + (i === 1 ? 80 * q : 0));
-          pill(String(7999 + i), 459 + i * 501, 713, i === 1 ? blue : muted);
+          pill(
+            (i === 1 && step === 2 && f >= c.at ? "端口 " : "") +
+              String(7999 + i),
+            459 + i * 501,
+            713,
+            i === 1 ? blue : muted,
+          );
         });
       }
       model(
         "mail",
-        382 + 573 * E(u * 1.6),
-        529 - 130 * Math.sin(u * 3.14),
+        382 +
+          573 *
+            E(
+              (f - speech("02.09").start) /
+                Math.max(15, speech("02.09").till - speech("02.09").start + 8),
+            ),
+        529 -
+          130 *
+            Math.sin(
+              Math.PI *
+                E(
+                  (f - speech("02.09").start) /
+                    Math.max(
+                      15,
+                      speech("02.09").till - speech("02.09").start + 8,
+                    ),
+                ),
+            ),
         106,
         "",
         false,
@@ -544,6 +640,8 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         const x = 492 + i * 936;
         model(i ? "server" : "computer", x, 438, 255);
         text(i ? "192.168.1.10" : "192.168.1.18", x - 54, 641, 43);
+        if (i === 1 - step)
+          layer(pop, () => rect(x + 96, 599, 170, 80, 20, "#d9e6ff"));
         text(i ? ":8000" : ":52130", x + 175, 641, 43, blue);
         pill(
           (step === 2 ? 1 - i : i) ? "目标地址与端口" : "源地址与端口",
@@ -558,6 +656,13 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       sub("操作系统如何分发数据", "Operating System (OS)");
       chain("computer clerk server", "网络接口|操作系统|服务或连接");
       note("协议　+　地址　+　端口");
+      if (step === 1)
+        pill(
+          f < on("地址") ? "协议" : f < on("端口") ? "地址" : "端口",
+          960,
+          315,
+          navy,
+        );
       break;
     case "local":
     case "natcity":
@@ -610,45 +715,66 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         chain("computer router router server", "电脑|路由器甲|路由器乙|服务器"),
       );
       break;
-    case "route":
+    case "route": {
       sub("下一跳，往哪儿走？", "Routing Table   /   路由表");
-      model("router", 320, 480, 266, "当前节点");
-      for (let i = 0; i < 3; i++) {
-        const y = 360 + i * 135,
-          active = i === 1 && step >= 1;
-        rect(564, y - 54, 542, 107, 21, active ? blue : white);
-        text(
-          ["橙色园区", "蓝色园区", "绿色园区"][i],
-          721,
-          y,
-          33,
-          active ? white : navy,
+      const hit = speech("03.10").at;
+      if (step < 3) {
+        model("router", 312, 492, 277, "当前节点");
+        for (let i = 0; i < 3; i++) {
+          const y = 363 + 124 * i,
+            active = i === 1 && f >= hit - 3;
+          rect(526, y - 49, 641, 98, 22, active ? blue : white);
+          text(
+            ["10.0.0.0/8", "10.8.0.0/16", "10.9.0.0/16"][i],
+            704,
+            y,
+            35,
+            active ? white : navy,
+          );
+          text(
+            ["橙", "蓝", "绿"][i] + "　→　" + ["甲", "乙", "丙"][i],
+            1000,
+            y,
+            35,
+            active ? white : muted,
+          );
+          path(
+            1167,
+            y,
+            1486,
+            y,
+            p,
+            active ? mint : "#c3ccd6",
+            active && step === 2 ? "mail" : "",
+          );
+          model("router", 1560, y, 143, "", false);
+        }
+        note("目标 10.8.2.6　·　选取匹配位数最多的路线");
+      } else {
+        chain(
+          "router router server",
+          "当前节点|路由器乙|蓝色园区",
+          "mail",
+          blue,
+          "",
+          step === 3 ? p * 0.5 : 0.5 + 0.5 * p,
         );
-        text("→　" + ["甲", "乙", "丙"][i], 981, y, 36, active ? white : muted);
-        path(
-          1106,
-          y,
-          1472,
-          y,
-          p,
-          active ? mint : "#c3ccd6",
-          active ? "mail" : "",
-        );
-        model("router", 1540, y, 139, "", false);
+        note("每一跳独立查询自己的路由表");
       }
       break;
+    }
     case "space":
       sub("第四版网际协议", "Internet Protocol Version 4 (IPv4)");
       for (let i = 0; i < 32; i++) {
         const x = 195 + i * 48;
         rect(x - 19, 367, 39, 85, 10, i % 8 === 0 ? gold : blue);
         text((i % 3 === 0 ? 1 : 0).toString(), x, 411, 32, white);
-        if (i > Math.floor(32 * q) && step < 2)
+        if (i > Math.floor(32 * (step ? p : 0)) && step < 2)
           rect(x - 19, 367, 39, 85, 10, "#ecedefb8");
       }
       text("2³²", 592, 584, 119);
       text("≈", 812, 584, 83, gold);
-      text("43 亿", 1129, 584, 102, blue);
+      text("43 亿", 1129, 584, 102 + 9 * (step === 2 ? pop : 0), blue);
       note("32 位地址　·　部分地址保留给特殊用途");
       break;
     case "desk":
@@ -669,7 +795,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         "网络地址转换",
         "Network Address Translation (NAT)   ·   Port Mapping",
       );
-      const row = step % 3;
+      const row = back ? Math.min(2, Math.floor(t * 3)) : step % 3;
       ["内部地址与端口", "唯一的公网地址", "对外端口"].forEach((v, i) =>
         text(v, [525, 1115, 1510][i], 339, 28, muted),
       );
@@ -679,7 +805,14 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         rect(220, y - 45, 1480, 91, 18, i === row ? "#e4ebfa" : white);
         text("192.168.1." + (10 + i) + ":8000", 518, y, 37, col);
         text("198.51.100.10", 1115, y, 37);
-        pill(":" + (41001 + i), 1510, y, col);
+        pill(
+          ":" + (41001 + i),
+          1510,
+          y,
+          col,
+          white,
+          29 + (step === 2 ? 4 * pop : 0),
+        );
         path(
           768,
           y,
@@ -709,7 +842,8 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
     case "coord":
     case "hole":
     case "udpHole": {
-      const fail = shot === "fail" || shot === "wall",
+      const describe = shot === "relay" && n === 5 && step < 2,
+        fail = shot === "fail" || shot === "wall",
         direct = ["direct", "hole", "udpHole"].includes(shot),
         svc = ["discover", "relay", "coord"].includes(shot);
       const names: Record<string, string[]> = {
@@ -739,7 +873,11 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
             487,
             i ? 1071 : 849,
             399,
-            (i && shot === "relay") || shot === "discover" ? 1 - p : p,
+            describe
+              ? p
+              : (i && shot === "relay") || shot === "discover"
+                ? 1 - p
+                : p,
           );
         model(
           "server",
@@ -748,7 +886,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
           207,
           shot === "discover"
             ? "STUN"
-            : shot === "coord"
+            : shot === "coord" || describe
               ? "协调服务"
               : "中继服务器",
         );
@@ -758,15 +896,17 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         }
         note(
           shot === "relay"
-            ? "由中继转送数据"
+            ? describe
+              ? "交换联络信息，不转发业务数据"
+              : "由中继转送数据"
             : "地址发现、连接协调与中继转发是不同的职责",
         );
       } else if (direct) {
         path(438, 505, 1492, 505, p, mint, "mail", 98);
         model("router", 960, 501, 203, "普通路由器");
         if (shot === "hole") {
-          pill("映射 A", 620, 379);
-          pill("映射 B", 1300, 379);
+          layer(step ? 1 : E(t * 2), () => pill("映射 A", 620, 379));
+          layer(step ? 1 : E(t * 2 - 1), () => pill("映射 B", 1300, 379));
         } else note("不需要应用层中继持续转发　·　网络条件仍可能限制直连");
       } else if (fail) {
         path(455, 505, 1465, 505, 0.36 * E(t * 1.7), red);
@@ -863,16 +1003,22 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
           other = i ? "#529b81" : "#ec8a40",
           shared = "#835781";
         const base = "#f3c245";
+        const drop =
+          shot === "mix"
+            ? E((f - on(i ? "红色" : "蓝色") + 10) / 14)
+            : E(u * 2);
         const col =
           shot === "paint"
             ? base
             : shot === "mix"
-              ? map(base, own, E(2 * u - 0.5))
+              ? map(base, own, E(drop * 1.5 - 0.5))
               : shot === "swap"
                 ? own
                 : shot === "remix"
                   ? map(other, shared, E(2 * u - 0.5))
-                  : shared;
+                  : shot === "observer"
+                    ? own
+                    : shared;
         const x = mix(i ? 1410 : 510, i ? 510 : 1410, up),
           y = 502 + (i ? 126 : -126) * Math.sin(Math.PI * up);
         shadow(x, y + 130, 358);
@@ -886,7 +1032,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
           shot === "paint"
             ? 24
             : shot === "mix"
-              ? 24 - 32 * q
+              ? 24 - 32 * drop
               : shot === "swap"
                 ? -8
                 : shot === "remix"
@@ -912,8 +1058,8 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         g.fillRect(-144, -102, 288, 207);
         line(-111, -89, -111, 90, "#ffffffa8", 8);
         if (shot === "mix" || shot === "remix")
-          layer(1 - E(u * 2 - 0.7), () =>
-            oval(10, -155 + 163 * E(u * 2), 25, 30, secret),
+          layer((1 - E(drop * 3 - 2)) * E(drop * 6), () =>
+            oval(10, -155 + 163 * drop, 25, 30, secret),
           );
         g.restore();
         if (shot !== "swap")
@@ -924,14 +1070,18 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
                 ? "公开色"
                 : shot === "mix" || shot === "remix"
                   ? "加入秘密色"
-                  : "相同的混合色"),
+                  : shot === "observer"
+                    ? "公开交换色"
+                    : "相同的混合色"),
             x,
             706,
             34,
           );
       }
-      if (shot === "observer") model("person", 960, 473, 196, "旁观者");
-      else if (shot !== "swap")
+      if (shot === "observer") {
+        model("person", 960, 473, 196, "旁观者");
+        pill("公开色", 960, 330, "#f3c245", navy);
+      } else if (shot !== "swap")
         text(shot === "equal" ? "=" : "+", 960, 515, 116, blue);
       break;
     }
@@ -952,18 +1102,83 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       break;
     case "mitm":
     case "split":
-    case "tamper":
-      sub("中间人攻击", "Man-in-the-Middle (MITM)");
-      chain(
-        "person other guest",
-        "A|冒充双方的 C|B",
-        shot === "tamper" ? "mail" : "lock",
-        red,
+    case "tamper": {
+      const intro = shot === "mitm",
+        swap = shot === "tamper";
+      const mid = intro ? (step ? E((f - on("有人") + 4) / 12) : 0) : 1;
+      const two = intro
+        ? 0
+        : shot === "split" && !step
+          ? E((f - on("右边") + 4) / 10)
+          : 1;
+      sub(
+        intro ? "你在跟谁通信？" : swap ? "中间人攻击" : "两把锁，两条连接",
+        intro
+          ? "Peer identity"
+          : swap
+            ? "Man-in-the-Middle (MITM)"
+            : "Two independent encrypted connections",
       );
-      pill(shot === "tamper" ? "09:00" : "连接一", 646, 370, blue);
-      pill(shot === "tamper" ? "11:00" : "连接二", 1274, 370, red);
-      note("两条独立的加密连接，缺少对端身份验证");
+      if (mid < 1)
+        layer(1 - mid, () => {
+          line(452, 482, 1468, 482, "#9aa9bf", 5, [8, 14]);
+          pill("？", 960, 482, navy, white, 48);
+        });
+      const change = !swap ? 0 : step ? 1 : E((f - on("十一点") + 3) / 8);
+      layer(mid, () => {
+        const travel = swap
+          ? step
+            ? 1
+            : change * 0.5 + 0.5 * E((f - on("再递") - 1) / 13)
+          : p;
+        if (intro) {
+          line(468, 482, 803, 482, muted, 4, [8, 12]);
+          line(1117, 482, 1452, 482, muted, 4, [8, 12]);
+        } else
+          path(
+            468,
+            482,
+            803,
+            482,
+            swap ? E(t * 2.3) : shot === "split" && !step ? E(t * 1.8) : travel,
+            blue,
+            swap ? (step || change > 0.6 ? "" : "mail") : "lock",
+            102,
+          );
+        layer(two, () =>
+          path(
+            1117,
+            482,
+            1452,
+            482,
+            swap ? travel : 1 - travel,
+            red,
+            swap ? (change < 0.6 ? "" : "mail") : "lock",
+            102,
+          ),
+        );
+        model("other", 960, 468 + 54 * (1 - mid), 286, "冒充双方的 C");
+        if (!intro) pill(swap ? "09:00" : "连接一", 636, 364, blue);
+        layer(two, () =>
+          pill(
+            swap ? (change < 0.51 ? "09:00" : "11:00") : "连接二",
+            1284,
+            364,
+            change > 0.5 || !swap ? red : muted,
+          ),
+        );
+      });
+      model("person", 320, 468, 286, "A");
+      model("guest", 1600, 468, 286, "B");
+      note(
+        intro
+          ? "双方还没有核实对方的身份"
+          : swap
+            ? "收件人看到的时间变了"
+            : "每一段都加密，中间人却能看到明文",
+      );
       break;
+    }
     case "goals":
       sub(
         "安全通信的三个问题",
@@ -975,7 +1190,7 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
             ["safe", "mail", "person"][i],
             415 + i * 545,
             477,
-            i === step - 1 ? 331 : 264,
+            i === step - 1 ? 302 + 24 * pop : 264,
             s,
           ),
         );
@@ -1011,10 +1226,18 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         116,
       );
       pill(
-        shot === "keys" ? "公钥" : shot === "cert" ? "证书与公钥" : "验证签名",
+        shot === "keys"
+          ? "公钥"
+          : shot === "cert"
+            ? "证书与公钥"
+            : step === 2
+              ? "验证失败"
+              : step
+                ? "验证签名"
+                : "生成签名",
         879,
         594,
-        shot === "proof" ? mint : blue,
+        shot === "proof" ? (step === 2 ? red : mint) : blue,
       );
       note("私钥留在设备内　·　通过可信机制核验公钥归属");
       break;
@@ -1044,7 +1267,10 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
     case "uses": {
       const bad = shot === "home",
         on = shot === "school",
-        office = shot === "office";
+        office = shot === "office",
+        campus = shot === "tunnel",
+        ready = step >= 2,
+        opened = step === 2 ? E((f - c.at + 14) / 20) : step > 2 ? 1 : 0;
       sub(
         office
           ? "经过验证的企业远程访问"
@@ -1058,7 +1284,9 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
                   ? "离开校园之后"
                   : shot === "overlay"
                     ? "逻辑上的私人网络"
-                    : "经过验证的加密隧道",
+                    : campus && !ready
+                      ? "校园 VPN · 身份验证"
+                      : "经过验证的加密隧道",
         shot === "exit"
           ? "Network Egress"
           : shot === "tunnel"
@@ -1072,19 +1300,57 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         const start = shot === "exit" ? "computer" : on ? "computer" : "house",
           end = office ? "office" : shot === "exit" ? "router" : "school";
         model(start, 357, 483, 327, on ? "校内电脑" : "家庭电脑");
-        path(
-          508,
-          484,
-          1107,
-          484,
-          bad ? 0.65 * E(2 * t) : p,
-          bad ? red : blue,
-          bad || on ? "mail" : "safe",
-          104,
-          bad || on ? "" : "tunnel",
-        );
-        if (bad) text("×", 978, 481, 107, red);
-        else path(1230, 484, 1512, 484, p, mint, "mail", 82);
+
+        if (campus) {
+          line(508, 484, 1085, 484, "#abbacf", 5, [9, 14]);
+          if (!ready) {
+            const auth = step === 1 && f >= c.till - 3;
+            pill(
+              auth ? "已通过" : step ? "核验身份" : "等待授权",
+              788,
+              356,
+              auth ? mint : navy,
+            );
+            model(
+              step ? "lock" : "person",
+              535 + 450 * (step ? p : 0.44),
+              479,
+              126,
+              "",
+              false,
+            );
+          } else {
+            if (opened > 0.01)
+              path(
+                508,
+                484,
+                508 + 599 * opened,
+                484,
+                step === 2 ? opened : p,
+                blue,
+                "safe",
+                104,
+                "tunnel",
+              );
+            pill("已授权", 787, 356, mint);
+            if (step === 3)
+              path(1230, 484, 1512, 484, E(1.9 * t - 0.9), mint, "mail", 82);
+          }
+        } else {
+          path(
+            508,
+            484,
+            1107,
+            484,
+            bad ? 0.65 * E(2 * t) : p,
+            bad ? red : blue,
+            bad || on || shot === "overlay" ? "mail" : "safe",
+            104,
+            bad || on || shot === "overlay" ? "" : "tunnel",
+          );
+          if (bad) text("×", 978, 481, 107, red);
+          else path(1230, 484, 1512, 484, p, mint, "mail", 82);
+        }
         model(
           end,
           1153,
@@ -1106,7 +1372,12 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
     case "wrap":
     case "unwrap": {
       const a = shot === "inside" ? q : shot === "unwrap" ? 1 - q : 1;
-      sub("数据包的层次", "封装   /   Encapsulation");
+      sub(
+        "数据包的层次",
+        shot === "unwrap"
+          ? "解封装   /   Decapsulation"
+          : "封装   /   Encapsulation",
+      );
       const tags = ["原始数据", "内层地址", "加密保护", "外层地址"];
       for (let i = 0; i < 4; i++) {
         const x = 960 + (i - 1.5) * (178 + 222 * a),
@@ -1122,7 +1393,15 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
           model("box", x, y, w);
           pill("192.0.2.8", x, y + 13, navy, white, 23);
         }
-        layer(a, () => text(tags[i], x, 703, 35, navy));
+        const active =
+          shot === "inside"
+            ? i <= 1
+            : shot === "wrap"
+              ? i === 2 + Math.min(1, step)
+              : i === (step ? 2 : 3);
+        if (active)
+          layer(a, () => pill(tags[i], x, 703, blue, white, 29 + 4 * pop));
+        else layer(a, () => text(tags[i], x, 703, 33, muted));
       }
       break;
     }
@@ -1137,10 +1416,16 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       );
       break;
     case "law":
-      model("school", 960, 302, 287);
-      text("在中国内地，未经许可使用非法定信道进行国际联网，", 960, 522, 46);
-      text("可能违反相关法律法规。", 960, 607, 46);
-      text("请遵守所在地适用的法律法规。", 960, 723, 36, blue);
+      sub("使用边界", "适用地区   /   中国内地");
+      model("school", 960, 431, 300 + 10 * pop);
+      text(
+        "《中华人民共和国计算机信息网络国际联网管理暂行规定》",
+        960,
+        644,
+        40,
+        navy,
+      );
+      pill("第六条", 960, 734, blue);
       break;
     case "file":
     case "tcp":
@@ -1167,8 +1452,8 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         const missing =
           i === 1 &&
           (unreliable ||
-            shot === "lost" ||
-            (shot === "retry" && !step && t < 0.53));
+            (shot === "lost" && (step > 0 || f >= on("丢了"))) ||
+            (shot === "retry" && !step && f < on("重传") + 5));
         const x = 576 + i * 192,
           y = 470;
         rect(
@@ -1185,8 +1470,8 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       if (shot === "retry" && !step)
         model(
           "mail",
-          568 + 200 * E(2 * t),
-          341 + 118 * E(2 * t),
+          568 + 200 * E((f - on("重传") + 16) / 21),
+          341 + 118 * E((f - on("重传") + 16) / 21),
           102,
           "",
           false,
@@ -1214,7 +1499,15 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       text(
         "https://city.example/".slice(
           0,
-          shot === "browser" ? Math.ceil(21 * E(2 * u)) : 21,
+          shot === "browser"
+            ? Math.ceil(
+                21 *
+                  E(
+                    (f - speech("12.02").start + 2) /
+                      (speech("12.02").end - speech("12.02").start - 8),
+                  ),
+              )
+            : 21,
         ),
         714,
         366,
@@ -1223,6 +1516,10 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         600,
         "left",
       );
+      if (shot === "browser" && step === 1)
+        layer(E((f - on("回车") + 5) / 8), () =>
+          pill("↵", 1298, 363, mint, white, 24),
+        );
       if (shot === "draw") {
         model("school", 784, 550, 296);
         text("Network 101", 1157, 510, 48);
@@ -1259,13 +1556,16 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
       };
       const [a, b] = captions[shot];
       sub(a, b);
-      const back = shot === "response" || (shot === "connect" && step === 1);
+      const leg = shot === "connect" ? (step === 0 ? 0 : t < 0.53 ? 1 : 2) : 0;
+      const back = shot === "response" || leg === 1;
+      const trans =
+        leg === 1 ? E(t / 0.53) : leg === 2 ? E((t - 0.53) / 0.47) : p;
       path(
         505,
         490,
         1415,
         490,
-        back ? 1 - p : p,
+        back ? 1 - trans : trans,
         back ? mint : blue,
         shot === "tls" ? "lock" : "mail",
         120,
@@ -1277,9 +1577,9 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
         shot === "response"
           ? "←  200 OK"
           : shot === "connect"
-            ? "连接握手"
+            ? ["SYN   →", "←   SYN + ACK", "ACK   →"][leg]
             : shot === "tls"
-              ? "确认身份"
+              ? ["安全握手", "验证身份 · 协商密钥", "保密 · 完整性"][step]
               : "请求首页  →",
         960,
         353,
@@ -1323,7 +1623,13 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
                     ? blue
                     : "#416f9b",
           );
-          text(s, x, y, 35, k === 3 ? navy : white);
+          text(
+            s,
+            x,
+            y,
+            35 + (i === 1 && k === step ? 4 * pop : 0),
+            k === 3 ? navy : white,
+          );
         }),
       );
       note("HTTP/3 通过 QUIC 提供可靠的数据流");
@@ -1333,7 +1639,16 @@ export function draw(g: Ink, img: Art, f: number, poster = false) {
   }
   g.restore();
   line(119, 798, 1801, 798, "#d9d9ce", 2);
-  text(zh, 960, 866, 48, ink, 700);
-  text(en, 960, 937, 31, "#465161", 400);
+  const visible = f >= c.subIn && f < c.subOut;
+  if (visible && shot !== "end") {
+    text(zh, 960, 866, 48, ink, 700);
+    if (zh.includes(c.key) && pop > 0) {
+      const w = g.measureText(zh).width,
+        sx = 960 - w / 2 + g.measureText(zh.slice(0, zh.indexOf(c.key))).width,
+        sw = g.measureText(c.key).width;
+      layer(pop, () => rect(sx, 897, sw, 5, 2, gold));
+    }
+    text(en, 960, 937, 31, "#465161", 400);
+  }
   g.restore();
 }

@@ -2,6 +2,8 @@ import {
   Composition,
   registerRoot,
   AbsoluteFill,
+  Audio,
+  getStaticFiles,
   staticFile,
   useCurrentFrame,
   delayRender,
@@ -11,6 +13,8 @@ import {
 import { useLayoutEffect, useRef, useState } from "react";
 import timeline from "./data/timeline.json";
 import { draw, models, type Art } from "./film/draw";
+const hasMix = () =>
+  getStaticFiles().some((file) => file.name === "audio/Network101.m4a");
 const preload = async () => {
   const art: Art = {};
   await Promise.all(
@@ -42,6 +46,9 @@ function Frame({ poster = false }: { poster?: boolean }) {
   return (
     <AbsoluteFill>
       <canvas ref={canvas} width={1920} height={1080} />
+      {!poster && hasMix() && (
+        <Audio src={staticFile("audio/Network101.m4a")} />
+      )}
     </AbsoluteFill>
   );
 }

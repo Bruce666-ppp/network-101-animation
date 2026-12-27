@@ -1,43 +1,43 @@
 [
   [
     [
-      "每天，我们都在使用互联网。",
-      "We use the internet every day."
+      "你有没有算过，发条消息要跑多远？",
+      "How far does a message travel?"
     ],
     [
-      "点一下发送，朋友的手机就响了。",
-      "Tap Send, and a friend’s phone lights up."
+      "手指一点，朋友的手机就响了。",
+      "One tap and your friend's phone lights up."
     ],
     [
-      "这短短一瞬间，消息都经过了哪些地方？",
-      "Where did that message go in the blink of an eye?"
+      "这么一眨眼，它都路过了哪儿？",
+      "Where did it go in that split second?"
     ],
     [
-      "今天，我们跟着一个数据包，去看看。",
-      "Let’s follow a packet and find out."
+      "今天，咱们就跟着一个数据包出发。",
+      "Let's follow a packet on its journey."
     ],
     [
       "互联网究竟是如何运作的？",
       "How does the internet actually work?"
     ],
     [
-      "互联网，是许许多多网络连接起来的系统。",
-      "The internet connects countless networks."
+      "先看全景。互联网，是一张连着许多网络的大网。",
+      "The internet links countless networks together."
     ],
     [
-      "家里的网络、公司的网络，都可以是其中一部分。",
-      "Your home and office networks can both be part of it."
+      "你家、你公司，都可能有自己的网络。",
+      "Your home and your office can each have a network."
     ],
     [
-      "一张照片、一段视频，往往会被拆成小块，",
-      "Photos and videos are often split into smaller pieces"
+      "比如发张照片，数据往往会被拆成小块，",
+      "A photo is often divided into smaller pieces"
     ],
     [
       "装进一个个数据包，在网络里传送。",
       "and sent across the network in packets."
     ],
     [
-      "你可以把数据包想成一封有地址的信。",
+      "想象一下，每个包都是一封写着地址的信。",
       "Think of each packet as an addressed envelope."
     ],
     [
@@ -49,22 +49,22 @@
       "The server receives the request and supplies the content."
     ],
     [
-      "可第一封信，该往哪儿寄呢？",
-      "So where should the first envelope go?"
+      "问题来了，第一封信，往哪儿寄？",
+      "But where do we send that first letter?"
     ]
   ],
   [
     [
-      "把互联网想象成一座城市。",
-      "Imagine the internet as a city."
+      "来，把这张大网想成一座城市。",
+      "Picture the network as a city."
     ],
     [
       "街边的一栋栋酒店，就像联网的设备。",
       "Think of its hotels as connected devices."
     ],
     [
-      "快递员得先找对楼。我们要去的是十号。",
-      "First, the courier needs the right building. We want number ten."
+      "你是快递员，先找楼。看，十号楼！",
+      "You're the courier. Find building ten."
     ],
     [
       "网络里，类似的线索叫作 IP 地址。",
@@ -83,12 +83,12 @@
       "Each interface can have an address of its own."
     ],
     [
-      "找对了酒店，还得找到收件人的房间。",
-      "Now that we have the hotel, which room is the parcel for?"
+      "楼找对了，你总不能挨个房间敲门吧？",
+      "Right hotel. Do you have to knock on every door?"
     ],
     [
-      "看，前台要把信送进中间这间房。",
-      "Watch the clerk deliver it to the middle room."
+      "看信封，收件人住在中间这间房。",
+      "The envelope points to the room in the middle."
     ],
     [
       "房间号，就好比通信里的端口号。",
@@ -99,8 +99,8 @@
       "The 8000 after the address is our destination port."
     ],
     [
-      "寄件人也得留下地址和端口，方便对方回信。",
-      "The sender includes an address and port for replies, too."
+      "再看寄件人，也留下了源地址和源端口。",
+      "The sender includes a source address and source port."
     ],
     [
       "回信的时候，来源和目标正好调换位置。",
@@ -129,12 +129,12 @@
       "They can exchange mail locally, much like a local area network."
     ],
     [
-      "在同一个局域网里，数据可以在本地转交。",
-      "Within a LAN, traffic can be delivered locally."
+      "同一个子网里，包裹通常不用绕道外面的网关。",
+      "On one subnet, packets usually don't need a gateway."
     ],
     [
-      "如果收件人在园区以外呢？",
-      "What if the recipient is outside the complex?"
+      "那要是收件人住在隔壁园区呢？",
+      "What if the recipient lives in the next complex?"
     ],
     [
       "包裹得先经过一个通向外面的出口。",
@@ -153,12 +153,12 @@
       "Replace roads with links and sorting hubs with routers."
     ],
     [
-      "每个路由器都有自己的路由表。",
-      "Each router has its own routing table."
+      "路由器不需要记住整条路线。它有一张路由表。",
+      "A router has a routing table. It needn't store the whole path."
     ],
     [
-      "它查看目标地址，找出最匹配的目的网络。",
-      "It looks for the closest matching network for that address."
+      "它看目标地址，挑出匹配前缀最长的那一项。",
+      "It picks the longest matching destination prefix."
     ],
     [
       "去蓝色园区的这封信，下一跳该交给乙站。",
@@ -191,12 +191,12 @@
       "Some are reserved for special uses."
     ],
     [
-      "联网设备这么多，怎么办？",
-      "How do we accommodate so many devices?"
+      "手机、电脑、手表都要联网，够分吗？",
+      "Phones, laptops, watches. Enough addresses for all of them?"
     ],
     [
-      "想象整个园区，对外只公布一个公共地址。",
-      "Imagine a complex with a single public mailing address."
+      "换个思路，整个园区共用一个公网地址。",
+      "Let the whole complex share one public address."
     ],
     [
       "园区里，每栋楼却都有自己的内部编号。",
@@ -207,7 +207,7 @@
       "Separate complexes can reuse the same local numbers."
     ],
     [
-      "三间客房，同时向外寄信。",
+      "现在，三间客房同时往外寄信。",
       "Three rooms send mail at the same time."
     ],
     [
@@ -223,8 +223,8 @@
       "All three letters leave with the same public address."
     ],
     [
-      "看，变的是外面的端口号。",
-      "Notice the different external port numbers."
+      "那怎么区分呢？看这三个对外端口。",
+      "How do we tell them apart? Look at the three external ports."
     ],
     [
       "回信先送到这个公共地址。",
@@ -247,18 +247,18 @@
       "Some forms of NAT change only the address."
     ],
     [
-      "至于允许谁进来，那是另一个问题。",
-      "Who is allowed in is a separate question."
+      "可光有地址，陌生人就能进来吗？",
+      "Does knowing the address let strangers in?"
     ]
   ],
   [
     [
-      "两台电脑分别在两个私人网络里。",
-      "Our computers are on separate private networks."
+      "咱们拿两台电脑试着想一想。",
+      "Consider two computers."
     ],
     [
-      "就像两位客人，住在不同的酒店园区。",
-      "Think of guests staying in different hotel complexes."
+      "它们各自在一个私网，就像住在不同园区的客人。",
+      "Each has its own private network, like guests in different complexes."
     ],
     [
       "知道另一边的公共地址，就一定能寄到房间吗？",
@@ -277,8 +277,8 @@
       "It applies rules to decide which traffic gets through."
     ],
     [
-      "地址转换负责改地址，防火墙负责检查通行权限。",
-      "NAT rewrites addresses. A firewall checks permissions."
+      "一个负责改地址，另一个负责查通行证。",
+      "NAT translates addresses. A firewall checks access."
     ],
     [
       "有一种办法，是让双方都主动联系公共服务。",
@@ -303,20 +303,20 @@
       "This is called peer-to-peer communication."
     ],
     [
-      "不过，电脑看到的内部地址，可能和外界看到的不同。",
-      "The address a computer sees locally may differ from what others see."
+      "可电脑自己看到的地址，跟外面看到的可能不一样。",
+      "A device's local address can differ from what others see."
     ],
     [
       "地址发现服务就像一面镜子。",
       "An address discovery service acts like a mirror."
     ],
     [
-      "它告诉设备，这次通信在服务端看来，",
-      "It tells a device which address and port"
+      "设备问它，刚才那条消息，在你看来，",
+      "The device asks what the service saw."
     ],
     [
-      "来自哪个地址、哪个端口。",
-      "the service saw for that exchange."
+      "是从哪个地址、哪个端口发来的？",
+      "Which address and port did the message come from?"
     ],
     [
       "协调服务则帮助双方交换这些信息。",
@@ -335,8 +335,8 @@
       "A direct path may work if conditions and policies allow."
     ],
     [
-      "直连的意思是，不用应用层中继一直帮忙转发。",
-      "Direct means no application relay needs to forward every packet."
+      "注意，直连省掉的是持续转发的应用层中继。",
+      "A direct connection dispenses with the application relay."
     ],
     [
       "沿途普通的路由器，照样在工作。",
@@ -357,11 +357,11 @@
   ],
   [
     [
-      "现在，信送得到，可内容安全吗？",
-      "The letter can reach its destination. Is its content safe?"
+      "信能送到了。可路上有人偷看怎么办？",
+      "The letter can get through. What about prying eyes?"
     ],
     [
-      "比如这封信里写着，明天九点见。",
+      "假如信上写着，明天九点见。",
       "Say it reads, “See you at nine tomorrow.”"
     ],
     [
@@ -389,30 +389,30 @@
       "The recipient decrypts it with the right key to recover the message."
     ],
     [
-      "但运送的时间、包裹的大小，可能仍然看得见。",
-      "Delivery times and parcel sizes may still be visible."
+      "不过，几点发的、多大的包，别人可能还看得见。",
+      "The time and size of a packet can still be visible."
     ],
     [
       "这类描述通信的线索，叫作元数据。",
       "These details about the exchange are called metadata."
     ],
     [
-      "保护内容，并不意味着整场通信都隐形了。",
-      "Protecting the content doesn’t hide the entire exchange."
+      "所以，内容藏住了，通信本身未必能隐形。",
+      "Hiding the content may not hide the communication."
     ]
   ],
   [
     [
-      "如果两台设备素未谋面，钥匙从哪来？",
-      "If the devices have never met, where does the key come from?"
+      "等一下，两台设备头一回见，钥匙哪儿来的？",
+      "If the devices have never met, where did the key come from?"
     ],
     [
-      "能不能不直接寄出秘密，就得到同一个秘密？",
-      "Can they agree on a secret without sending it directly?"
+      "能不能不把秘密寄出去，双方却有同一个秘密？",
+      "Can they agree on a secret without sending it?"
     ],
     [
-      "我们用颜料做个类比。",
-      "Let’s try a paint analogy."
+      "借两杯颜料，咱们做个小实验。",
+      "Let's try a thought experiment with paint."
     ],
     [
       "两边先拿到相同的公开颜色，黄色。",
@@ -435,8 +435,8 @@
       "Both now have yellow, blue and red."
     ],
     [
-      "顺序不同，最后得到的颜色却一样。",
-      "Different order, same final color."
+      "放的顺序不一样，颜色却一样！",
+      "Different order, same color!"
     ],
     [
       "旁观者只看到了公开色和交换的两杯颜料。",
@@ -451,8 +451,8 @@
       "That illustrates the idea behind Diffie–Hellman key exchange."
     ],
     [
-      "真实协议靠的是数学运算。颜料只是比喻。",
-      "Real protocols use mathematics. Paint is just an analogy."
+      "颜料只是比喻。真实协议用的是数学运算。",
+      "Paint is an analogy. Real protocols use mathematics."
     ],
     [
       "在合适的参数下，沿着箭头计算很容易。",
@@ -563,16 +563,16 @@
       "Whether it uses encryption depends on the design."
     ],
     [
-      "想象一下，你在学校查阅一份校园内部资料。",
-      "Imagine looking up a campus document at university."
+      "假如你正在学校查一份内部资料。",
+      "Imagine looking up a restricted campus document."
     ],
     [
       "坐在图书馆里，一切正常。",
       "Inside the library, it opens just fine."
     ],
     [
-      "回到家里，同一份资料却没法直接打开了。",
-      "Back home, you can’t reach the same document directly."
+      "回到家，同一个链接，怎么打不开了？",
+      "At home the same link stops working. Why?"
     ],
     [
       "因为服务器只对特定范围的访问开放。",
@@ -595,16 +595,16 @@
       "The student can now reach authorized resources from home."
     ],
     [
-      "我们把隧道里的一个包裹拆开来看。",
-      "Let’s take apart one parcel inside that tunnel."
+      "隧道里到底装了什么？拆开一个包看看。",
+      "What's in the tunnel? Let's unpack a packet."
     ],
     [
       "最里面，是原来的数据和内层地址。",
       "Inside are the original data and inner addresses."
     ],
     [
-      "在这个例子里，它们被加密，装进新的运输箱。",
-      "Here they’re encrypted and packed inside a new box."
+      "这两样一起加密，再装进一个新箱子。",
+      "Both are encrypted and put into a new container here."
     ],
     [
       "箱子外面，写着隧道另一端的地址。",
@@ -655,8 +655,8 @@
       "Always comply with applicable local laws and regulations."
     ],
     [
-      "技术本身与具体使用方式需要区分。",
-      "A technology and the way it is used should be distinguished."
+      "再回到开头那个问题。",
+      "Let's return to the original question."
     ],
     [
       "VPN 是一种网络技术。",
@@ -673,8 +673,8 @@
   ],
   [
     [
-      "换个场景，看看在家办公的一天。",
-      "Let’s follow someone working from home."
+      "把学校换成公司，道理也一样。",
+      "The same idea applies to a company."
     ],
     [
       "通过经过身份验证的加密连接，",
@@ -685,8 +685,8 @@
       "an employee opens a file they’re authorized to use."
     ],
     [
-      "这份文件，哪怕少了一小段，都可能打不开。",
-      "Even a small missing piece could make the file unreadable."
+      "下载文件时，少了一小段，文件就可能打不开。",
+      "A missing piece could make the file unreadable."
     ],
     [
       "这时可以用到传输控制协议，也就是 TCP。",
@@ -697,8 +697,8 @@
       "It numbers bytes so the receiver can put the data back in order."
     ],
     [
-      "看，第二段在路上丢了，第三段先到了。",
-      "Look. Segment two went missing and segment three arrived first."
+      "糟了，第二段丢了，第三段倒是先到了。",
+      "Packet two went missing. Three got there first."
     ],
     [
       "接收方会确认，自己连续收到了哪里。",
@@ -717,12 +717,12 @@
       "If the connection can’t recover, the application may get an error."
     ],
     [
-      "可在实时通话里，一句话已经说完了，",
-      "In a live call, by the time a sentence is over,"
+      "换成打语音电话，想象你都笑完了，",
+      "But imagine you're on a call and you've just laughed."
     ],
     [
-      "迟到很久的一小段声音，用处可能就不大了。",
-      "a very late sound may no longer be useful."
+      "半天才听到前半句笑话，是不是有点尴尬？",
+      "Awkward if the start of the joke arrives much later!"
     ],
     [
       "另一种选择是用户数据报协议，也就是 UDP。",
@@ -743,16 +743,16 @@
   ],
   [
     [
-      "现在，把这些知识放在一起。",
-      "Let’s put the pieces together."
+      "好，最后咱们来一次完整的网页访问。",
+      "Let's walk through an entire page load."
     ],
     [
       "你在浏览器里输入网址，按下回车。",
       "You type a web address into your browser and press Enter."
     ],
     [
-      "假设这是第一次访问，手里还没有可用的缓存。",
-      "Suppose this is your first visit and there’s nothing cached."
+      "假设第一次来，还没有能用的缓存。",
+      "Assume this is a first visit with no useful cache."
     ],
     [
       "网址里好记的这个名字，叫域名。",
@@ -763,8 +763,8 @@
       "The browser needs network addresses for that name."
     ],
     [
-      "域名系统，就像一本分布在各处的通讯录。",
-      "The Domain Name System works like a distributed directory."
+      "找谁查呢？域名系统就像一本分布式通讯录。",
+      "The Domain Name System acts like a distributed directory."
     ],
     [
       "解析器会查找相应的记录，返回一个或多个地址。",
@@ -779,8 +779,8 @@
       "This time, let’s follow a secure connection over TCP."
     ],
     [
-      "双方先交换连接信息，确认彼此可以收发数据。",
-      "The endpoints exchange information and confirm they can communicate."
+      "双方先用三次握手，确认彼此可以收发数据。",
+      "A three-way handshake establishes the TCP connection."
     ],
     [
       "随后，传输层安全协议开始工作。",
@@ -795,8 +795,8 @@
       "Subsequent traffic is encrypted and protected against tampering."
     ],
     [
-      "浏览器要说的话其实很简单，请把首页给我。",
-      "The browser’s message is simple. Please send me the home page."
+      "浏览器的要求就一句话，请把首页给我。",
+      "The browser asks for the home page."
     ],
     [
       "这种请求和响应，遵循超文本传输协议。",
@@ -807,8 +807,8 @@
       "Protecting those messages with a secure connection gives us HTTPS."
     ],
     [
-      "请求被装进数据包，经过家庭网关和地址转换。",
-      "Packets carrying the request pass through the home gateway and NAT."
+      "在这个家里，请求装进数据包，经过网关和地址转换。",
+      "Here the packets pass through the home gateway and NAT."
     ],
     [
       "路由器一站一站接力，送到服务器。",
@@ -819,8 +819,8 @@
       "The server returns a status and the home page content."
     ],
     [
-      "返回的数据包，不一定沿原路回来。",
-      "The return packets needn’t follow the same route."
+      "有意思的是，回来的包不一定走原路。",
+      "The reply may take a different route."
     ],
     [
       "浏览器收到数据，还可能继续请求图片和样式。",
@@ -835,8 +835,8 @@
       "That was one common path."
     ],
     [
-      "第三版超文本传输协议采用的是另一种传输协议。",
-      "HTTP/3 uses a different transport called QUIC."
+      "第三版超文本传输协议，用的传输协议叫 QUIC。",
+      "HTTP/3 uses a transport protocol called QUIC."
     ],
     [
       "它建立在 UDP 之上，整合了安全握手，",
@@ -853,8 +853,8 @@
   ],
   [
     [
-      "还记得出发时那封小小的信吗？",
-      "Remember the little envelope we started with?"
+      "还记得一开始，咱们按下的发送键吗？",
+      "Remember tapping Send at the start?"
     ],
     [
       "地址帮它找到楼，端口帮它找到房间。",
@@ -873,8 +873,8 @@
       "Locks protect the contents. Authentication identifies the other party."
     ],
     [
-      "这些看似平常的动作，在无数设备之间不断发生。",
-      "These ordinary exchanges happen across countless devices."
+      "刚才这一切，在无数设备之间，一遍遍发生。",
+      "That journey plays out again and again on countless devices."
     ],
     [
       "它们共同构成了我们每天使用的互联网。",

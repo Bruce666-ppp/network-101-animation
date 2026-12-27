@@ -38,7 +38,9 @@
           >GitHub 源码 ↗</a
         >
       </header>
-      <div class="edition"><i></i> 无声版　/　12:56　/　1080p</div>
+      <div class="edition">
+        <i></i> v1.0.0　/　中文 AI 旁白　/　11:49　/　1080p
+      </div>
       <h1>互联网究竟是如何运作的？</h1>
       <p class="title" lang="en">How Does the Internet Actually Work?</p>
       <div class="screen">
@@ -47,39 +49,71 @@
           playsinline
           preload="metadata"
           poster="./poster.png"
-          aria-label="Network 101 无声版，中英双语字幕动画"
-          src="./video/network-101.mp4"
+          aria-label="Network 101 正式版，普通话 AI 旁白及中英双语字幕"
+          src="./video/Network101_Final.mp4"
         >
-          浏览器不支持视频播放。<a href="./video/network-101.mp4" download
-            >下载 MP4</a
-          >
+          <track
+            kind="captions"
+            src="./subtitles/zh-CN.vtt"
+            srclang="zh-CN"
+            label="简体中文"
+          />
+          <track
+            kind="subtitles"
+            src="./subtitles/en-US.vtt"
+            srclang="en"
+            label="English"
+          />
+          请使用支持 HTML5 视频的浏览器，或下载下方 MP4 文件。
         </video>
       </div>
       <p role="alert" hidden>
-        视频加载失败，请检查文件是否完整，或<a
-          href="https://raw.githubusercontent.com/Bruce666-ppp/network-101-animation/main/docs/video/network-101.mp4"
-          download
-          >下载 MP4 后播放</a
-        >。
+        此浏览器未能加载影片。请使用下方按钮下载完整 MP4。
       </p>
+      <div class="downloads">
+        <a
+          class="download"
+          href="https://github.com/Bruce666-ppp/network-101-animation/releases/download/v1.0.0/Network101_Final.mp4"
+          ><svg
+            width="19"
+            height="19"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          >Download Video (MP4)</a
+        >
+        <span>100.4 MB · H.264 + AAC</span>
+      </div>
       <div class="links">
-        <span>字幕下载</span
-        ><a href="./subtitles/zh-CN.srt" download>中文 SRT</a
-        ><a href="./subtitles/en-US.srt" download>English SRT</a
-        ><a href="./subtitles/zh-CN.vtt" download>中文 VTT</a
-        ><a href="./subtitles/en-US.vtt" download>English VTT</a>
+        <span>字幕 / Subtitles</span>
+        <a href="./subtitles/zh-CN.srt" download>中文 SRT</a>
+        <a href="./subtitles/zh-CN.vtt" download>中文 VTT</a>
+        <a href="./subtitles/en-US.srt" download>English SRT</a>
+        <a href="./subtitles/en-US.vtt" download>English VTT</a>
       </div>
       <section>
         <p>
-          一部面向零基础观众的计算机网络科普动画。通过酒店、物流、保险箱等生活化类比，从一个数据包开始，理解互联网的工作原理。
+          普通话 AI
+          讲解，画面内含中英双语字幕。通过酒店、物流、保险箱等生活化类比，从一个数据包开始，理解互联网的工作原理。
         </p>
         <p lang="en">
-          A beginner-friendly animated explainer that introduces computer
-          networking through everyday analogies, from IP addresses and routing
-          to encryption and virtual private networks.
+          Follow a packet from a miniature hotel to a campus network and a web
+          server. Mandarin AI narration accompanies Chinese and English
+          captions.
         </p>
       </section>
-      <footer>Network 101　·　从一个数据包开始，理解互联网。</footer>
+      <footer>
+        Network 101　·　<a
+          href="https://github.com/Bruce666-ppp/network-101-animation/blob/main/CREDITS.md"
+          >制作与授权 / Credits</a
+        >
+      </footer>
     </main>
     <script>
       const player = document.querySelector("video");
